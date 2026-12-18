@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.campus.evaluation.mapper.BaseScoreRecordMapper">
+
+    <insert id="upsert">
+        INSERT INTO base_score_record (student_id, term_id, category_id, score)
+        VALUES (#{studentId}, #{termId}, #{categoryId}, #{score})
+        ON DUPLICATE KEY UPDATE
+            score = VALUES(score),
+            updated_at = NOW()
+    </insert>
+</mapper>

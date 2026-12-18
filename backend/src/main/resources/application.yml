@@ -1,0 +1,41 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: student-evaluation
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/student_evaluation?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:root}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 20MB
+  jackson:
+    time-zone: Asia/Shanghai
+    serialization:
+      write-dates-as-timestamps: false
+
+mybatis-plus:
+  mapper-locations: classpath*:/mapper/**/*.xml
+  type-aliases-package: com.campus.evaluation.entity
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    banner: false
+    db-config:
+      id-type: auto
+
+app:
+  jwt:
+    # HS256 requires at least 32 bytes. Override with JWT_SECRET in production.
+    secret: ${JWT_SECRET:student-evaluation-local-demo-secret-key-2026-change-me}
+    expiration-ms: ${JWT_EXPIRATION_MS:604800000}
+  upload-dir: ${UPLOAD_DIR:./uploads}
+
+logging:
+  level:
+    com.campus.evaluation: info
+    org.springframework.web: warn

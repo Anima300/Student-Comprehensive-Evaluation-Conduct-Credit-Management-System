@@ -1,0 +1,31 @@
+# Build output
+backend/target/
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/.env.local
+
+# Runtime data
+backend/uploads/
+backend/logs/
+uploads/
+*.log
+
+# Local toolchain / IDE / test stores
+.tools/
+.pnpm-store/
+tools/out/
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# Local database / temporary files
+*.sqlite
+*.db
+tmp/
+
+# Assignment input files kept in the workspace but not part of the product source
+Course_Guidelines_and_Grading_Rubric.docx
+Project_Topic_Bank.docx
+PROMPT_FOR_HARNESS (1).md

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.campus.evaluation.mapper.ClassInfoMapper">
+
+    <sql id="classColumns">
+        c.id,
+        c.name,
+        c.major_id AS majorId,
+        m.name AS majorName,
+        c.grade,
+        c.rep_user_id AS repUserId,
+        u.real_name AS repName,
+        (SELECT COUNT(*) FROM student_profile sp WHERE sp.class_id = c.id) AS studentCount,
+        c.created_at AS createdAt
+    </sql>
+
+    <select id="selectClassVOs" resultType="com.campus.evaluation.vo.ClassVO">
+        SELECT <include refid="classColumns"/>
+        FROM class_info c
+        JOIN major m ON m.id = c.major_id
+        LEFT JOIN sys_user u ON u.id = c.rep_user_id
+        <where>
+            <if test="classIds != null">
+                <choose>
+                    <when test="classIds.size() > 0">
+                        AND c.id IN
+                        <foreach collection="classIds" item="cid" open="(" separator="," close=")">
+                            #{cid}
+                        </foreach>
+                    </when>
+                    <otherwise>
+                        AND 1 = 0
+                    </otherwise>
+                </choose>
+            </if>
+        </where>
+        ORDER BY m.name ASC, c.name ASC
+    </select>
+
+    <select id="selectClassVOById" resultType="com.campus.evaluation.vo.ClassVO">
+        SELECT <include refid="classColumns"/>
+        FROM class_info c
+        JOIN major m ON m.id = c.major_id
+        LEFT JOIN sys_user u ON u.id = c.rep_user_id
+        WHERE c.id = #{id}
+    </select>
+</mapper>

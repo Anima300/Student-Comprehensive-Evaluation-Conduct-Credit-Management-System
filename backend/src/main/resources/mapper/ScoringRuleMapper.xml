@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.campus.evaluation.mapper.ScoringRuleMapper">
+
+    <sql id="ruleColumns">
+        r.id,
+        r.category_id AS categoryId,
+        c.name AS categoryName,
+        c.type AS categoryType,
+        r.name,
+        r.points,
+        r.min_points AS minPoints,
+        r.max_points AS maxPoints,
+        r.description,
+        r.status,
+        r.created_at AS createdAt,
+        r.updated_at AS updatedAt
+    </sql>
+
+    <select id="selectRuleVOs" resultType="com.campus.evaluation.vo.RuleVO">
+        SELECT <include refid="ruleColumns"/>
+        FROM scoring_rule r
+        JOIN evaluation_category c ON c.id = r.category_id
+        <where>
+            <if test="categoryId != null">
+                AND r.category_id = #{categoryId}
+            </if>
+            <if test="type != null and type != ''">
+                AND c.type = #{type}
+            </if>
+            <if test="status != null and status != ''">
+                AND r.status = #{status}
+            </if>
+        </where>
+        ORDER BY c.sort_order ASC, r.id ASC
+    </select>
+
+    <select id="selectRuleVOById" resultType="com.campus.evaluation.vo.RuleVO">
+        SELECT <include refid="ruleColumns"/>
+        FROM scoring_rule r
+        JOIN evaluation_category c ON c.id = r.category_id
+        WHERE r.id = #{id}
+    </select>
+</mapper>

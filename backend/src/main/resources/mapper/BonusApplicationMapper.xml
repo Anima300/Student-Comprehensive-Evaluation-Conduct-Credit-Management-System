@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.campus.evaluation.mapper.BonusApplicationMapper">
+
+    <sql id="applicationSelect">
+        SELECT b.id,
+               b.student_id AS studentId,
+               u.real_name AS studentName,
+               sp.student_no AS studentNo,
+               sp.class_id AS classId,
+               c.name AS className,
+               sp.major_id AS majorId,
+               m.name AS majorName,
+               b.term_id AS termId,
+               t.name AS termName,
+               t.status AS termStatus,
+               b.category_id AS categoryId,
+               ec.name AS categoryName,
+               ec.type AS categoryType,
+               b.rule_id AS ruleId,
+               sr.name AS ruleName,
+               sr.points AS rulePoints,
+               sr.min_points AS ruleMinPoints,
+               sr.max_points AS ruleMaxPoints,
+               b.reason,
+               b.attachment_url AS attachmentUrl,
+               b.attachment_name AS attachmentName,
+               b.attachment_size AS attachmentSize,
+               b.attachment_type AS attachmentType,
+               b.applied_points AS appliedPoints,
+               b.awarded_points AS awardedPoints,
+               b.status,
+               b.current_tier AS currentTier,
+               b.version,
+               b.submitted_at AS submittedAt,
+               b.reviewed_at AS reviewedAt,
+               b.created_at AS createdAt,
+               b.updated_at AS updatedAt
+        FROM bonus_application b
+        JOIN sys_user u ON u.id = b.student_id
+        JOIN student_profile sp ON sp.user_id = b.student_id
+        JOIN class_info c ON c.id = sp.class_id
+        JOIN major m ON m.id = sp.major_id
+        JOIN evaluation_term t ON t.id = b.term_id
+        JOIN evaluation_category ec ON ec.id = b.category_id
+        JOIN scoring_rule sr ON sr.id = b.rule_id
+    </sql>
+
+    <select id="selectMyApplications" resultType="com.campus.evaluation.vo.ApplicationVO">
+        <include refid="applicationSelect"/>
+        WHERE b.student_id = #{studentId}
+        <if test="termId != null">
+            AND b.term_id = #{termId}
+        </if>
+        <if test="status != null and status != ''">
+            AND b.status = #{status}
+        </if>
+        <if test="keyword != null and keyword != ''">
+            AND (sr.name LIKE CONCAT('%', #{keyword}, '%')
+                 OR ec.name LIKE CONCAT('%', #{keyword}, '%')
+                 OR b.reason LIKE CONCAT('%', #{keyword}, '%'))
+        </if>
+        ORDER BY b.submitted_at DESC, b.id DESC
+    </select>
+
+    <select id="selectReviewQueue" resultType="com.campus.evaluation.vo.ApplicationVO">
+        <include refid="applicationSelect"/>
+        WHERE b.term_id = #{termId}
+          AND b.status = #{status}
+        <if test="classIds != null">
+            <choose>
+                <when test="classIds.size() > 0">
+                    AND sp.class_id IN
+                    <foreach collection="classIds" item="cid" open="(" separator="," close=")">
+                        #{cid}
+                    </foreach>
+                </when>
+                <otherwise>
+                    AND 1 = 0
+                </otherwise>
+            </choose>
+        </if>
+        <if test="keyword != null and keyword != ''">
+            AND (u.real_name LIKE CONCAT('%', #{keyword}, '%')
+                 OR sp.student_no LIKE CONCAT('%', #{keyword}, '%')
+                 OR sr.name LIKE CONCAT('%', #{keyword}, '%')
+                 OR ec.name LIKE CONCAT('%', #{keyword}, '%')
+                 OR b.reason LIKE CONCAT('%', #{keyword}, '%'))
+        </if>
+        ORDER BY b.submitted_at ASC, b.id ASC
+    </select>
+
+    <select id="selectApplicationVOById" resultType="com.campus.evaluation.vo.ApplicationVO">
+        <include refid="applicationSelect"/>
+        WHERE b.id = #{id}
+    </select>
+
+    <update id="updateForReview">
+        UPDATE bonus_application
+        SET status = #{newStatus},
+            current_tier = #{currentTier},
+            awarded_points = #{awardedPoints,jdbcType=DECIMAL},
+            version = version + 1,
+            reviewed_at = NOW(),
+            updated_at = NOW()
+        WHERE id = #{id}
+          AND version = #{version}
+          AND status = #{expectedStatus}
+    </update>
+
+    <update id="updateForResubmit">
+        UPDATE bonus_application
+        SET reason = #{reason},
+            attachment_url = #{attachmentUrl,jdbcType=VARCHAR},
+            attachment_name = #{attachmentName,jdbcType=VARCHAR},
+            attachment_size = #{attachmentSize,jdbcType=BIGINT},
+            attachment_type = #{attachmentType,jdbcType=VARCHAR},
+            status = 'PENDING_L1',
+            current_tier = 1,
+            awarded_points = NULL,
+            version = version + 1,
+            submitted_at = NOW(),
+            reviewed_at = NULL,
+            updated_at = NOW()
+        WHERE id = #{id}
+          AND version = #{version}
+          AND status IN ('RETURNED_L1', 'RETURNED_L2')
+    </update>
+
+    <select id="selectReviewStats" resultType="com.campus.evaluation.vo.ReviewStatsVO">
+        SELECT COALESCE(SUM(CASE WHEN b.status = 'PENDING_L1' THEN 1 ELSE 0 END), 0) AS tier1Pending,
+               COALESCE(SUM(CASE WHEN b.status = 'PENDING_L2' THEN 1 ELSE 0 END), 0) AS tier2Pending,
+               COALESCE(SUM(CASE WHEN b.status IN ('RETURNED_L1', 'RETURNED_L2') THEN 1 ELSE 0 END), 0) AS returned,
+               COALESCE(SUM(CASE WHEN b.status = 'APPROVED' THEN 1 ELSE 0 END), 0) AS approved
+        FROM bonus_application b
+        JOIN student_profile sp ON sp.user_id = b.student_id
+        WHERE b.term_id = #{termId}
+        <if test="classIds != null">
+            <choose>
+                <when test="classIds.size() > 0">
+                    AND sp.class_id IN
+                    <foreach collection="classIds" item="cid" open="(" separator="," close=")">
+                        #{cid}
+                    </foreach>
+                </when>
+                <otherwise>
+                    AND 1 = 0
+                </otherwise>
+            </choose>
+        </if>
+    </select>
+</mapper>

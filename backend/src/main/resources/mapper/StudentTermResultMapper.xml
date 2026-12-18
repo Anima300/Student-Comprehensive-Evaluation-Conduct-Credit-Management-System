@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.campus.evaluation.mapper.StudentTermResultMapper">
+
+    <insert id="upsertResult" parameterType="com.campus.evaluation.entity.StudentTermResult">
+        INSERT INTO student_term_result (
+            student_id, term_id, student_no, student_name, class_id, major_id,
+            base_total, bonus_total, deduction_total, final_score,
+            base_json, bonus_json, deduction_json,
+            class_rank, major_rank, calculated_at, updated_at
+        ) VALUES (
+            #{studentId}, #{termId}, #{studentNo}, #{studentName}, #{classId}, #{majorId},
+            #{baseTotal}, #{bonusTotal}, #{deductionTotal}, #{finalScore},
+            #{baseJson}, #{bonusJson}, #{deductionJson},
+            NULL, NULL, NOW(), NOW()
+        )
+        ON DUPLICATE KEY UPDATE
+            student_no = VALUES(student_no),
+            student_name = VALUES(student_name),
+            class_id = VALUES(class_id),
+            major_id = VALUES(major_id),
+            base_total = VALUES(base_total),
+            bonus_total = VALUES(bonus_total),
+            deduction_total = VALUES(deduction_total),
+            final_score = VALUES(final_score),
+            base_json = VALUES(base_json),
+            bonus_json = VALUES(bonus_json),
+            deduction_json = VALUES(deduction_json),
+            class_rank = NULL,
+            major_rank = NULL,
+            calculated_at = NOW(),
+            updated_at = NOW()
+    </insert>
+
+    <update id="updateClassRanks">
+        UPDATE student_term_result r
+        JOIN (
+            SELECT id,
+                   RANK() OVER (
+                       PARTITION BY class_id
+                       ORDER BY final_score DESC, base_total DESC, student_id ASC
+                   ) AS rk
+            FROM student_term_result
+            WHERE term_id = #{termId}
+        ) x ON x.id = r.id
+        SET r.class_rank = x.rk
+        WHERE r.term_id = #{termId}
+    </update>
+
+    <update id="updateMajorRanks">
+        UPDATE student_term_result r
+        JOIN (
+            SELECT id,
+                   RANK() OVER (
+                       PARTITION BY major_id
+                       ORDER BY final_score DESC, base_total DESC, student_id ASC
+                   ) AS rk
+            FROM student_term_result
+            WHERE term_id = #{termId}
+        ) x ON x.id = r.id
+        SET r.major_rank = x.rk
+        WHERE r.term_id = #{termId}
+    </update>
+
+    <select id="selectRanking" resultType="com.campus.evaluation.vo.RankingRowVO">
+        SELECT r.class_rank AS classRank,
+               r.major_rank AS majorRank,
+               r.student_id AS studentId,
+               r.student_no AS studentNo,
+               r.student_name AS studentName,
+               r.class_id AS classId,
+               c.name AS className,
+               r.major_id AS majorId,
+               m.name AS majorName,
+               r.term_id AS termId,
+               t.name AS termName,
+               r.base_total AS baseTotal,
+               r.bonus_total AS bonusTotal,
+               r.deduction_total AS deductionTotal,
+               r.final_score AS finalScore
+        FROM student_term_result r
+        JOIN class_info c ON c.id = r.class_id
+        JOIN major m ON m.id = r.major_id
+        JOIN evaluation_term t ON t.id = r.term_id
+        WHERE r.term_id = #{termId}
+        <if test="classId != null">
+            AND r.class_id = #{classId}
+        </if>
+        <if test="majorId != null">
+            AND r.major_id = #{majorId}
+        </if>
+        <if test="classIds != null">
+            <choose>
+                <when test="classIds.size() > 0">
+                    AND r.class_id IN
+                    <foreach collection="classIds" item="cid" open="(" separator="," close=")">
+                        #{cid}
+                    </foreach>
+                </when>
+                <otherwise>
+                    AND 1 = 0
+                </otherwise>
+            </choose>
+        </if>
+        ORDER BY
+        <choose>
+            <when test="majorId != null">
+                r.major_rank ASC, r.student_id ASC
+            </when>
+            <otherwise>
+                r.class_rank ASC, r.student_id ASC
+            </otherwise>
+        </choose>
+    </select>
+</mapper>

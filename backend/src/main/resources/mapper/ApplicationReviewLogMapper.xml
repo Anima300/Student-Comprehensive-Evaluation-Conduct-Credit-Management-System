@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.campus.evaluation.mapper.ApplicationReviewLogMapper">
+
+    <select id="selectVOsByApplicationIds" resultType="com.campus.evaluation.vo.ReviewLogVO">
+        SELECT l.id,
+               l.application_id AS applicationId,
+               l.tier,
+               l.action,
+               l.points_after AS pointsAfter,
+               l.comment,
+               l.reviewer_id AS reviewerId,
+               u.real_name AS reviewerName,
+               l.created_at AS createdAt
+        FROM application_review_log l
+        LEFT JOIN sys_user u ON u.id = l.reviewer_id
+        WHERE l.application_id IN
+        <foreach collection="ids" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+        ORDER BY l.created_at ASC, l.id ASC
+    </select>
+</mapper>

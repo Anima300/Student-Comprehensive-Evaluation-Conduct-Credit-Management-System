@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.campus.evaluation.mapper.DeductionRecordMapper">
+
+    <select id="selectDeductionVOs" resultType="com.campus.evaluation.vo.DeductionVO">
+        SELECT d.id,
+               d.student_id AS studentId,
+               u.real_name AS studentName,
+               sp.student_no AS studentNo,
+               sp.class_id AS classId,
+               c.name AS className,
+               d.term_id AS termId,
+               t.name AS termName,
+               d.category_id AS categoryId,
+               ec.name AS categoryName,
+               d.rule_id AS ruleId,
+               sr.name AS ruleName,
+               d.points,
+               d.reason,
+               d.evidence_url AS evidenceUrl,
+               d.evidence_name AS evidenceName,
+               d.recorded_by AS recordedBy,
+               ru.real_name AS recorderName,
+               d.created_at AS createdAt
+        FROM deduction_record d
+        JOIN sys_user u ON u.id = d.student_id
+        JOIN student_profile sp ON sp.user_id = d.student_id
+        JOIN class_info c ON c.id = sp.class_id
+        JOIN evaluation_term t ON t.id = d.term_id
+        JOIN evaluation_category ec ON ec.id = d.category_id
+        JOIN scoring_rule sr ON sr.id = d.rule_id
+        LEFT JOIN sys_user ru ON ru.id = d.recorded_by
+        WHERE 1 = 1
+        <if test="termId != null">
+            AND d.term_id = #{termId}
+        </if>
+        <if test="studentId != null">
+            AND d.student_id = #{studentId}
+        </if>
+        <if test="classIds != null">
+            <choose>
+                <when test="classIds.size() > 0">
+                    AND sp.class_id IN
+                    <foreach collection="classIds" item="cid" open="(" separator="," close=")">
+                        #{cid}
+                    </foreach>
+                </when>
+                <otherwise>
+                    AND 1 = 0
+                </otherwise>
+            </choose>
+        </if>
+        ORDER BY d.created_at DESC, d.id DESC
+    </select>
+</mapper>
