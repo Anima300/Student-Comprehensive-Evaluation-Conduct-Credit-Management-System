@@ -17,13 +17,20 @@ uploads/
 tools/out/
 .idea/
 *.iml
-.vscode/
 .DS_Store
+
+# VS Code: share run tasks and workspace settings, ignore per-user state
+.vscode/*
+!.vscode/tasks.json
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/launch.json
 
 # Local database / temporary files
 *.sqlite
 *.db
 tmp/
+~$*
 
 # Assignment input files kept in the workspace but not part of the product source
 Course_Guidelines_and_Grading_Rubric.docx

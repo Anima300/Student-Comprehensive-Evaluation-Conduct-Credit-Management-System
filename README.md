@@ -155,6 +155,19 @@ Every account uses password `123456`.
 
 The seeded categories use base weights `0.60 / 0.25 / 0.15`, bonus caps `20 / 30 / 10`, and a direct-sum deduction category. All numbers are editable in the **Evaluation Setup** pages; no scoring number is hard-coded in the Java code.
 
+## Run in Visual Studio Code
+
+The folder includes `.vscode/tasks.json`. Open the folder in VS Code and press `Ctrl+Shift+B` (or choose **Terminal → Run Task → Project: Run all services (DB + backend + frontend)**). The default task:
+
+1. Starts the local MariaDB test server on port 3307 if it is not already running.
+2. Starts the Spring Boot API on port 8080.
+3. Starts the Vite dev server on port 5173.
+4. Opens `http://127.0.0.1:5173/#/login` in the browser.
+
+Use **Project: Stop all services** to stop them. **Backend: Compile**, **Backend: Package** and **Frontend: Build** are also available in the Run Task list.
+
+The VS Code tasks call `tools/run-demo.ps1`, `tools/stop-demo.ps1` and the `tools/build-*.ps1` scripts. They use the local verification toolchain under `.tools/` (JDK 17, Maven 3.9.9, Node and MariaDB) where it exists. On another machine, follow the standard Quick Start setup and run the commands from your own terminal. VS Code may recommend the Java Extension Pack, Spring Boot Extension Pack and Vue (Official); they are optional for running the tasks, but useful for editing and F5 debugging.
+
 ## Demo workflow
 
 The seed has two terms:
