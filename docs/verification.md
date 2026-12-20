@@ -10,17 +10,17 @@ This document records what was actually built and exercised for the project. Ful
 | Maven | 3.9.9 |
 | Node.js | 24.21.0 |
 | npm / pnpm | npm 11 shim / pnpm 11.28.5 |
-| Database server | MariaDB 10.11.6, MySQL-compatible, port 3307 |
+| Database server | MySQL 8.4.9 LTS, port 3306 |
 | Chrome (headless UI check) | Google Chrome with CDP |
 
-MySQL 8.0 was not installed on the verification machine. The schema, SQL, MyBatis queries and window-function updates are written for MySQL 8.0; a MySQL-compatible MariaDB 10.11.6 instance was used to run the database and the application end to end. A final run on a real MySQL 8.0 server is recommended before submission; the `sql/*.sql` files and the JDBC URL are the only environment-specific pieces.
+The final verification used MySQL 8.4.9 LTS (port 3306), not MariaDB. MySQL 8.4 is the current MySQL 8 LTS; the earlier MariaDB 10.11.6 compatibility run was replaced. All API, Excel, CRUD/upload and UI checks below were rerun on MySQL 8.4.9 after the switch. The SQL scripts and JDBC URL target the MySQL 8 family; the schema and SQL use features supported by both MySQL 8.0 and 8.4.
 
 ## 1. Fresh database
 
 The following scripts were executed, in order, on a clean `student_evaluation` database:
 
 ```sql
--- via the mysql/mariadb client
+-- via the mysql client
 source sql/01_schema.sql;
 source sql/02_seed.sql;
 source sql/03_migration_review_workflow.sql;
@@ -102,6 +102,6 @@ Result: all pages rendered; **no uncaught page exceptions and no console errors*
 | 9 | Compile and build pass | section 2; logs in `docs/verification_logs/` |
 | 10 | Drop DB, run 01 + 02 + migration, start app → working demo | clean reset performed before the final 81-check run; database scripts and backend started successfully |
 
-## 8. Known environment note
+## 8. Environment note
 
-MySQL 8.0 itself was not available locally. The verification server was MariaDB 10.11.6. The project targets MySQL 8.0 in `pom.xml`, `application.yml`, the SQL scripts and the documentation. The SQL features used (InnoDB, foreign keys, `utf8mb4`, `DECIMAL`, `ON DUPLICATE KEY UPDATE`, `RANK() OVER (...)`, `INSERT IGNORE`) are supported by MySQL 8.0. Before final submission, run the three SQL scripts and the smoke tests once against an actual MySQL 8.0 instance.
+The final verification bench is real MySQL 8.4.9 LTS on port 3306. Oracle's MySQL 8.0.43 installer URL was no longer available from the Oracle CDN when this environment was set up (the download path returned HTTP 404), so the current MySQL 8 LTS release was installed. The SQL features used (InnoDB, foreign keys, `utf8mb4`, `DECIMAL`, `ON DUPLICATE KEY UPDATE`, `RANK() OVER (...)`, `INSERT IGNORE`) are supported by MySQL 8.0 and 8.4. A MySQL 8.0 compatibility run remains a reasonable final check for the exact course wording.

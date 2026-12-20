@@ -31,19 +31,29 @@ function Start-LocalService([string]$FilePath, [string[]]$ArgumentList, [string]
     return $process
 }
 
-# 1. Database (local verification MariaDB)
-if (-not (Test-Listening 3307)) {
-    $maria = Join-Path $tools 'mariadb\mariadb-10.11.6-winx64\bin\mariadbd.exe'
-    $data = Join-Path $tools 'mariadb-data'
-    if (-not (Test-Path $maria) -or -not (Test-Path $data)) {
-        throw "Local MariaDB toolchain not found under $tools. Use the standard MySQL 8 setup in README.md instead."
+# 1. Database (local MySQL 8.4 LTS)
+if (-not (Test-Listening 3306)) {
+    $mysqlBase = 'C:\Program Files\MySQL\MySQL Server 8.4'
+    $mysql = Join-Path $mysqlBase 'bin\mysqld.exe'
+    $data = Join-Path $tools 'mysql-data'
+    if (-not (Test-Path $mysql) -or -not (Test-Path $data)) {
+        throw "Local MySQL 8.4 installation or data directory not found. Expected $mysql and $data."
     }
-    Write-Host 'Starting MariaDB on 127.0.0.1:3307 ...'
-    Start-LocalService -FilePath $maria -ArgumentList @("--datadir=$data", '--port=3307', '--bind-address=127.0.0.1', "--tmpdir=$temp", '--console', '--skip-name-resolve') `
-        -WorkingDirectory $root -OutLog (Join-Path $logs 'mariadb.out.log') -ErrLog (Join-Path $logs 'mariadb.err.log') | Out-Null
-    if (-not (Wait-Port 3307 30)) { throw 'MariaDB did not start on port 3307. See .tools\logs\mariadb.err.log.' }
+    $mysqlIni = Join-Path $tools 'mysql.ini'
+    @(
+        '[mysqld]',
+        "basedir=$mysqlBase",
+        "datadir=$data",
+        'port=3306',
+        'bind-address=127.0.0.1',
+        'mysqlx=0'
+    ) | Set-Content -Path $mysqlIni -Encoding ASCII
+    Write-Host 'Starting MySQL 8.4 on 127.0.0.1:3306 ...'
+    Start-LocalService -FilePath $mysql -ArgumentList @("--defaults-file=$mysqlIni", '--console') `
+        -WorkingDirectory $root -OutLog (Join-Path $logs 'mysql.out.log') -ErrLog (Join-Path $logs 'mysql.err.log') | Out-Null
+    if (-not (Wait-Port 3306 60)) { throw 'MySQL did not start on port 3306. See .tools\logs\mysql.err.log.' }
 } else {
-    Write-Host 'MariaDB is already listening on 127.0.0.1:3307.'
+    Write-Host 'MySQL is already listening on 127.0.0.1:3306.'
 }
 
 # 2. Backend
@@ -58,7 +68,7 @@ if (-not (Test-Listening 8080)) {
         & powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot 'build-backend.ps1') -Package
         if ($LASTEXITCODE -ne 0 -or -not (Test-Path $jar)) { throw 'Backend package build failed.' }
     }
-    $env:DB_URL = 'jdbc:mysql://127.0.0.1:3307/student_evaluation?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true'
+    $env:DB_URL = 'jdbc:mysql://127.0.0.1:3306/student_evaluation?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true'
     $env:DB_USERNAME = 'root'
     $env:DB_PASSWORD = 'root'
     Write-Host 'Starting Spring Boot backend on 127.0.0.1:8080 ...'
@@ -105,7 +115,7 @@ Write-Host ''
 Write-Host 'Project is running.'
 Write-Host '  Frontend : http://127.0.0.1:5173/#/login'
 Write-Host '  API      : http://127.0.0.1:8080'
-Write-Host '  Database : 127.0.0.1:3307 (local MariaDB test server)'
+Write-Host '  Database : 127.0.0.1:3306 (MySQL 8.4 LTS)'
 Write-Host '  Accounts : admin / advisor1 / rep1 / student1, password 123456'
 Write-Host '  Logs     : .tools\logs\'
 

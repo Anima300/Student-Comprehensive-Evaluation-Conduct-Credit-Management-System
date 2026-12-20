@@ -11,6 +11,9 @@ backend/logs/
 uploads/
 *.log
 
+# The verification evidence logs are part of the deliverable
+!docs/verification_logs/*.log
+
 # Local toolchain / IDE / test stores
 .tools/
 .pnpm-store/

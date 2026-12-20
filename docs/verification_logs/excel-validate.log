@@ -1,0 +1,43 @@
+﻿C:\Users\Anima\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\Lib\site-packages\openpyxl\styles\stylesheet.py:237: UserWarning: Workbook contains no default style, apply openpyxl's default
+  warn("Workbook contains no default style, apply openpyxl's default")
+PASS 01 ranking workbook sheet
+PASS 02 ranking title
+PASS 03 ranking title merged
+PASS 04 ranking term row
+PASS 05 ranking class row
+PASS 06 ranking headers � ['Rank', 'Student No.', 'Name', 'Base Total', 'Bonus Total', 'Deduction', 'Final Score']
+PASS 07 rank row 5 rank/name
+PASS 08 rank row 5 is numeric
+PASS 09 rank row 5 totals equal API � final=98.05
+PASS 10 rank row 6 rank/name
+PASS 11 rank row 6 is numeric
+PASS 12 rank row 6 totals equal API � final=91.2
+PASS 13 rank row 7 rank/name
+PASS 14 rank row 7 is numeric
+PASS 15 rank row 7 totals equal API � final=91.2
+PASS 16 rank row 8 rank/name
+PASS 17 rank row 8 is numeric
+PASS 18 rank row 8 totals equal API � final=78
+PASS 19 tie on final score and base total in API
+PASS 20 tie broken by student id � 2 < 3
+PASS 21 excel contains tie-break note
+PASS 22 ranking header cells have borders
+PASS 23 ranking column width set
+PASS 24 report title
+PASS 25 report title merged
+PASS 26 report term
+PASS 27 report student no
+PASS 28 report name
+PASS 29 report final score is numeric � G5=91.2
+PASS 30 report headers � ['Category', 'Type', 'Base', 'Bonus', 'Deduction', 'Cap', 'Weight', 'Contribution']
+PASS 31 report explores all 7 categories
+PASS 32 report total row label
+PASS 33 report base total � C15=89.2
+PASS 34 report bonus total � D15=2.0
+PASS 35 report deduction total � E15=0.0
+PASS 36 report final total � H15=91.2
+PASS 37 report total cells are numeric
+PASS 38 report contribution sum equals final score
+PASS 39 report first category row values
+
+ALL 39 EXCEL CHECKS PASSED

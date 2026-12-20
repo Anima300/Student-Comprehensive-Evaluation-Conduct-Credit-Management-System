@@ -19,9 +19,9 @@ The repository contains the complete implementation of the five work packages in
 
 ## Tech stack
 
-- Backend: Spring Boot 3.2.5, Java 17, MyBatis-Plus 3.5.7, MySQL 8.0 (JDBC), JJWT 0.12.5, EasyExcel 3.3.4, Apache POI (transitive), BCrypt from `spring-security-crypto`.
+- Backend: Spring Boot 3.2.5, Java 17, MyBatis-Plus 3.5.7, MySQL 8 (JDBC; final verification on MySQL 8.4.9 LTS, SQL compatible with 8.0), JJWT 0.12.5, EasyExcel 3.3.4, Apache POI (transitive), BCrypt from `spring-security-crypto`.
 - Frontend: Vue 3, Vite 5, Element Plus, Pinia, vue-router (hash history), axios, ECharts.
-- Database: MySQL 8.0. The schema uses foreign keys, DECIMAL points, uniqueness constraints and window functions.
+- Database: MySQL 8. The local demo runs MySQL 8.4.9 LTS; the schema uses foreign keys, DECIMAL points, uniqueness constraints and window functions.
 - Uploads: local disk under `./uploads`, served as `/uploads/**`; images and PDF only, maximum 10 MB per file.
 
 ## Roles and data isolation
@@ -159,14 +159,18 @@ The seeded categories use base weights `0.60 / 0.25 / 0.15`, bonus caps `20 / 30
 
 The folder includes `.vscode/tasks.json`. Open the folder in VS Code and press `Ctrl+Shift+B` (or choose **Terminal → Run Task → Project: Run all services (DB + backend + frontend)**). The default task:
 
-1. Starts the local MariaDB test server on port 3307 if it is not already running.
+1. Starts the installed local MySQL 8.4 LTS server on port 3306 if it is not already running.
 2. Starts the Spring Boot API on port 8080.
 3. Starts the Vite dev server on port 5173.
 4. Opens `http://127.0.0.1:5173/#/login` in the browser.
 
-Use **Project: Stop all services** to stop them. **Backend: Compile**, **Backend: Package** and **Frontend: Build** are also available in the Run Task list.
+Use **Project: Stop all services** to stop them. **Database: Open MySQL shell** lists the tables in `student_evaluation` and opens the MySQL 8.4 prompt in a VS Code terminal. **Backend: Compile**, **Backend: Package** and **Frontend: Build** are also available in the Run Task list.
 
-The VS Code tasks call `tools/run-demo.ps1`, `tools/stop-demo.ps1` and the `tools/build-*.ps1` scripts. They use the local verification toolchain under `.tools/` (JDK 17, Maven 3.9.9, Node and MariaDB) where it exists. On another machine, follow the standard Quick Start setup and run the commands from your own terminal. VS Code may recommend the Java Extension Pack, Spring Boot Extension Pack and Vue (Official); they are optional for running the tasks, but useful for editing and F5 debugging.
+The VS Code tasks call `tools/run-demo.ps1`, `tools/stop-demo.ps1` and the `tools/build-*.ps1` scripts. They use the installed MySQL 8.4 LTS server at `C:\Program Files\MySQL\MySQL Server 8.4` with the project data directory under `.tools/mysql-data`, plus the local JDK 17, Maven 3.9.9 and Node toolchain. On another machine, follow the standard Quick Start setup and run the commands from your own terminal. The Java Extension Pack, Spring Boot Extension Pack and Vue (Official) are installed for editing, the Spring Boot Dashboard and F5 debugging. The workspace settings point the Java/Maven tooling at the local `.tools` JDK 17 and Maven so those tools use the same toolchain as the tasks.
+
+## MySQL Workbench
+
+The local setup includes MySQL Server 8.4 LTS and MySQL Workbench 8.0.47 (MySQL Workbench 26.10 requires Windows 11, so the Windows 10-compatible 8.0.47 build is used). In Workbench, create a connection with host `127.0.0.1`, port `3306`, user `root`, password `root`, and default schema `student_evaluation`. The VS Code task **Project: Run all services** starts this MySQL server before the API.
 
 ## Demo workflow
 
@@ -233,7 +237,7 @@ The project was verified with:
 - `tools/smoke_crud.mjs` — 27 organization/rules CRUD, class-student lookup, account search and file-upload checks passed.
 - Headless Chrome UI smoke (`tools/ui_smoke.mjs`) — all nine pages loaded without uncaught exceptions or console errors.
 
-The local verification environment used JDK 17.0.21, Maven 3.9.9, Node 24.21 and a MySQL-compatible MariaDB 10.11.6 server because MySQL 8 was not installed on this machine. The schema and SQL are written for MySQL 8; see the verification note in `docs/verification.md`.
+The local verification environment used JDK 17.0.21, Maven 3.9.9, Node 24.21 and MySQL 8.4.9 LTS on port 3306. Earlier environment notes referred to a MariaDB compatibility run; the database is now running on real MySQL 8. See the verification note in `docs/verification.md`.
 
 ## Notes and limitations
 

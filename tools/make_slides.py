@@ -447,7 +447,7 @@ add_shape(slide, MSO_SHAPE.ROUNDED_RECTANGLE, 0.62, 3.90, 12.05, 1.45, WHITE, LI
 add_text(slide, "Build gates", 0.85, 4.05, 2.2, 0.35, size=14, color=NAVY, bold=True)
 add_text(slide, "mvn -q -DskipTests compile  PASS     npm run build  PASS     clean seed + 01/02/03 + backend  ->  81/81",
          0.85, 4.45, 11.4, 0.45, size=13, color=GREEN, bold=True, font="Consolas")
-add_text(slide, "Local verification server: MariaDB 10.11.6 (MySQL-compatible). Target remains MySQL 8.0; rerun the scripts on MySQL 8.0 before submission.",
+add_text(slide, "Local verification server: MySQL 8.4.9 LTS (real MySQL 8). All checks were rerun after switching from the temporary MariaDB instance.",
          0.85, 4.95, 11.4, 0.35, size=10.5, color=GREY)
 add_text(slide, "Logs: docs/verification_logs/  ·  acceptance mapping: docs/verification.md", 0.62, 5.43, 12.0, 0.30,
          size=11, color=GREY)

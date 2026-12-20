@@ -1,0 +1,3 @@
+﻿PASS import mixed workbook: 2 success / 2 row errors {"success":2,"failed":[{"row":5,"studentNo":"20240104","message":"score out of range 0-100"},{"row":6,"studentNo":"99999999","message":"unknown student number"}]}
+PASS wrong header rejected: The file header does not match the template
+PASS rejected rows did not modify stored scores

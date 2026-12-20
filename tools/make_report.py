@@ -335,8 +335,8 @@ def build():
         "suite passed 81 checks; an Excel round-trip and workbook validation passed 39 checks plus three "
         "import-error checks; a CRUD/upload suite passed 27 checks; and a headless-Chrome UI run loaded nine "
         "pages with no uncaught exceptions or console errors. `mvn -q -DskipTests compile` and `npm run build` "
-        "both pass. The local verification server was MariaDB 10.11.6, a MySQL-compatible server, because "
-        "MySQL 8.0 was not installed on the build machine; the schema and queries target MySQL 8.0."
+        "both pass. The final verification was run against MySQL 8.4.9 LTS on port 3306, replacing an "
+        "earlier temporary MariaDB compatibility run; the schema and queries target the MySQL 8 family."
     )
 
     doc.add_heading("Repository and deliverables", level=2)
@@ -618,7 +618,7 @@ def build():
     add_table(doc, ["Item", "Version / configuration"], [
         ["JDK / Maven", "Microsoft Build 17.0.21.1 / Apache Maven 3.9.9"],
         ["Node / npm / pnpm", "Node 24.21.0; npm 11 shim; pnpm 11.28.5"],
-        ["Database", "MariaDB 10.11.6 (MySQL-compatible) on 127.0.0.1:3307"],
+        ["Database", "MySQL 8.4.9 LTS on 127.0.0.1:3306"],
         ["Backend port", "8080"],
         ["Frontend", "Vite 5 dev server on 127.0.0.1:5173 for the UI check"],
     ], widths=[1.6, 5.0])
@@ -670,7 +670,7 @@ def build():
 
     doc.add_heading("5.5  Limitations and environmental notes", level=2)
     add_bullets(doc, [
-        "The local database server was MariaDB 10.11.6 because MySQL 8.0 was not installed on the build machine. The SQL and app target MySQL 8.0; the schema, DECIMAL types, foreign keys, ON DUPLICATE KEY UPDATE and RANK() OVER (...) were exercised on the compatible server. A final MySQL 8.0 smoke run is recommended.",
+        "The final verification bench was MySQL 8.4.9 LTS on port 3306. Oracle's MySQL 8.0.43 installer URL was no longer available from the Oracle CDN when the environment was set up, so the current MySQL 8 LTS was installed. The schema, DECIMAL types, foreign keys, ON DUPLICATE KEY UPDATE and RANK() OVER (...) were exercised on MySQL 8.4.9; a final compatibility run on MySQL 8.0 remains a reasonable check for the exact course wording.",
         "The UI check used headless Chrome against the Vite dev server; it verified rendering, navigation and console cleanliness, not pixel-perfect cross-browser layout on every device.",
         "No real payment, notification or OCR feature is included; uploads are limited to images and PDF.",
         "Results are recalculated synchronously for all current students. This is appropriate for class-sized datasets; a university-wide asynchronous calculation would be a future extension.",

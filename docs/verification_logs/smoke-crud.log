@@ -1,0 +1,29 @@
+﻿PASS 01 GET /api/majors — HTTP 200
+PASS 02 GET /api/classes as admin — HTTP 200
+PASS 03 GET /api/classes as advisor (scoped) — HTTP 200
+PASS 04 GET /api/classes as student (own class) — HTTP 200
+PASS 05 GET /api/classes/1/students as advisor — HTTP 200
+PASS 06 advisor cannot list students of an unadvised class — HTTP 403
+PASS 07 student cannot list class students — HTTP 403
+PASS 08 advisor cannot list accounts — HTTP 403
+PASS 09 GET /api/users search — HTTP 200
+PASS 10 POST /api/majors — HTTP 200
+PASS 11 POST /api/classes — HTTP 200
+PASS 12 POST /api/users (student) — HTTP 200
+PASS 13 POST /api/users (advisor) — HTTP 200
+PASS 14 PUT /api/users/{id} — HTTP 200
+PASS 15 POST /api/categories — HTTP 200
+PASS 16 POST /api/rules — HTTP 200
+PASS 17 PUT /api/rules/{id} — HTTP 200
+PASS 18 POST /api/terms — HTTP 200
+PASS 19 GET /api/terms/{id} — HTTP 200
+PASS 20 POST /api/files/upload and GET /uploads/{name} — /uploads/3e47312b2e6c47848da07ed687182b6e.png
+PASS 21 DELETE temporary student — HTTP 200
+PASS 22 DELETE temporary advisor — HTTP 200
+PASS 23 DELETE temporary class — HTTP 200
+PASS 24 DELETE temporary major — HTTP 200
+PASS 25 DELETE temporary rule — HTTP 200
+PASS 26 DELETE temporary category — HTTP 200
+PASS 27 DELETE temporary term — HTTP 200
+
+ALL 27 CRUD/UPLOAD CHECKS PASSED

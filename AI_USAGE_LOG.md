@@ -34,7 +34,7 @@ All source files were drafted with AI assistance and then compiled, run and test
 
 - `mvn -q -DskipTests compile` and `npm run build` both pass; the logs are in `docs/verification_logs/`.
 - The API suite passed 81 checks, the Excel checks passed 39 checks, the CRUD/upload suite passed 27 checks, and headless Chrome reported no uncaught page exceptions or console errors on the nine captured pages.
-- The verification environment used MariaDB 10.11.6 as a MySQL-compatible server because MySQL 8.0 was not installed locally. The target remains MySQL 8.0 and the SQL scripts should be rerun on MySQL 8.0 before submission.
+- The final verification environment uses MySQL 8.4.9 LTS on port 3306; the earlier MariaDB 10.11.6 compatibility run was replaced. The 81 API checks, 39 Excel checks, 27 CRUD/upload checks and nine UI pages were rerun on MySQL 8.4.9.
 - I (the student) must be able to explain every line during the defense. The AI-generated code was reviewed, compiled, exercised and corrected using the failures listed above; the detailed evidence is in `docs/verification.md` and `docs/verification_logs/`.
 
 ## Work-package honesty lines

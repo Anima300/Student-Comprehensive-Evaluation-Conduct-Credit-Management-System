@@ -1,0 +1,83 @@
+﻿PASS 01 demo accounts authenticate — admin, advisor1/2, rep1/2/3, student1/2
+PASS 02 GET /api/auth/me — HTTP 200
+PASS 03 rep1 tier-1 queue — HTTP 200
+PASS 04 rep1 sees only own-class pending applications — ids=5
+PASS 05 rep cannot query tier 2 — HTTP 403
+PASS 06 advisor1 tier-2 queue — HTTP 200
+PASS 07 advisor1 sees only advised classes in tier 2
+PASS 08 advisor2 tier-2 queue — HTTP 200
+PASS 09 advisor2 sees no applications from classes 1/2
+PASS 10 student cannot query review queue — HTTP 403
+PASS 11 GET /api/reviews/stats — HTTP 200
+PASS 12 rep1 stats match the seeded data — {"termId":2,"tier1Pending":1,"tier2Pending":1,"returned":1,"approved":2}
+PASS 13 reject without comment is a validation error — HTTP 400
+PASS 14 return without comment is a validation error — HTTP 400
+PASS 15 points outside rule range are rejected — HTTP 400
+PASS 16 rep1 approves application 5 at tier 1 — HTTP 200
+PASS 17 tier-1 approval forwards PENDING_L2 with recommended points
+PASS 18 rep1 cannot approve class 2 application 6 — HTTP 403
+PASS 19 rep1 cannot view class 2 application detail — HTTP 403
+PASS 20 advisor1 class list — HTTP 200
+PASS 21 admin removes class 2 from advisor1 — HTTP 200
+PASS 22 advisor1 queue after reassignment — HTTP 200
+PASS 23 class reassignment takes effect immediately
+PASS 24 admin restores class 2 — HTTP 200
+PASS 25 advisor1 sees class 2 again after restore
+PASS 26 duplicate award item is rejected — HTTP 400
+PASS 27 duplicate of a returned item tells the student to resubmit — HTTP 400
+PASS 28 returned application can be resubmitted — HTTP 200
+PASS 29 resubmission increments version
+PASS 30 student1 creates a new application (rule 4) — HTTP 200
+PASS 31 batch with an out-of-scope tier-2 id fails — HTTP 403
+PASS 32 application from failed batch is readable — HTTP 200
+PASS 33 failed batch is rolled back as a whole
+PASS 34 rep1 rejects the test application with a comment — HTTP 200
+PASS 35 two concurrent approvals: one success and one 409 — statuses=200,409
+PASS 36 application 6 after concurrent approvals — HTTP 200
+PASS 37 concurrent approvals produced exactly one tier-1 review row
+PASS 38 advisor1 tier-2 approval is blocked while the term is OPEN — HTTP 409
+PASS 39 admin opens tier-1 review (OPEN -> REVIEW_L1) — HTTP 200
+PASS 40 advisor1 approves application 8 in REVIEW_L1 — HTTP 200
+PASS 41 tier-2 approval freezes awarded points
+PASS 42 GET /api/base-scores — HTTP 200
+PASS 43 base score grid returns 4 students x 3 base categories
+PASS 44 POST /api/base-scores upsert — HTTP 200
+PASS 45 POST /api/deductions — HTTP 200
+PASS 46 GET /api/deductions — HTTP 200
+PASS 47 DELETE /api/deductions/{id} — HTTP 200
+PASS 48 deduction create/list/delete works
+PASS 49 admin opens tier-2 review (REVIEW_L1 -> REVIEW_L2) — HTTP 200
+PASS 50 POST /api/results/calculate — HTTP 200
+PASS 51 GET /api/terms/2 — HTTP 200
+PASS 52 calculation moves REVIEW_L2 -> CALCULATED and writes 8 results
+PASS 53 student can view own-class ranking — HTTP 200
+PASS 54 class ranking is ordered and scoped
+PASS 55 student cannot view another class ranking — HTTP 403
+PASS 56 advisor can view major ranking for advised classes — HTTP 200
+PASS 57 student cannot view major ranking — HTTP 403
+PASS 58 GET /api/results/me — HTTP 200
+PASS 59 student breakdown returned with final score
+PASS 60 rep1 cannot view a class 3 student result — HTTP 403
+PASS 61 advisor1 exports class 1 ranking — HTTP 200
+PASS 62 advisor1 cannot export class 3 ranking — HTTP 403
+PASS 63 advisor1 exports a student report — HTTP 200
+PASS 64 student cannot access base scores — HTTP 403
+PASS 65 admin publishes calculated term — HTTP 200
+PASS 66 submission on a published term is blocked — HTTP 409
+PASS 67 review on a published term is blocked — HTTP 409
+PASS 68 recalculation on a published term is blocked — HTTP 409
+PASS 69 audit query for blocked submission — HTTP 200
+PASS 70 audit query for blocked review — HTTP 200
+PASS 71 audit query for blocked calculation — HTTP 200
+PASS 72 blocked attempts on a published term were audited
+PASS 73 admin reopens published term at REVIEW_L2 — HTTP 200
+PASS 74 result 12 before the new approval — HTTP 200
+PASS 75 advisor1 batch-approves applications 5 and 9 — HTTP 200
+PASS 76 all-or-nothing batch approval succeeds for a valid batch
+PASS 77 recalculate after the new approvals — HTTP 200
+PASS 78 result 12 after recalc — HTTP 200
+PASS 79 recalculation reflects the newly approved bonus points
+PASS 80 final class 1 ranking — HTTP 200
+PASS 81 tie is broken deterministically by student id — scores=91.2, ranks=2/3
+
+ALL 81 CHECKS PASSED
