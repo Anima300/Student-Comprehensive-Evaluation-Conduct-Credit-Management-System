@@ -9,6 +9,7 @@ frontend/.env.local
 backend/uploads/
 backend/logs/
 uploads/
+.env
 *.log
 
 # The verification evidence logs are part of the deliverable
@@ -39,3 +40,4 @@ tmp/
 Course_Guidelines_and_Grading_Rubric.docx
 Project_Topic_Bank.docx
 PROMPT_FOR_HARNESS (1).md
+Mid-Term Change.docx

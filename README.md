@@ -164,9 +164,9 @@ The folder includes `.vscode/tasks.json`. Open the folder in VS Code and press `
 3. Starts the Vite dev server on port 5173.
 4. Opens `http://127.0.0.1:5173/#/login` in the browser.
 
-Use **Project: Stop all services** to stop them. **Database: Open MySQL shell** lists the tables in `student_evaluation` and opens the MySQL 8.4 prompt in a VS Code terminal. **Backend: Compile**, **Backend: Package** and **Frontend: Build** are also available in the Run Task list.
+Use **Project: Stop all services** to stop them. To run each layer in its own terminal/window, use **Frontend: Run Vue + Element Plus dev server**, **Backend: Run Spring Boot**, **Database: Open MySQL Workbench**, and **Database: Open MySQL shell**. The MySQL shell task lists the tables in `student_evaluation` and opens the MySQL 8.4 prompt in a VS Code terminal. **Backend: Compile**, **Backend: Package** and **Frontend: Build** are also available in the Run Task list.
 
-The VS Code tasks call `tools/run-demo.ps1`, `tools/stop-demo.ps1` and the `tools/build-*.ps1` scripts. They use the installed MySQL 8.4 LTS server at `C:\Program Files\MySQL\MySQL Server 8.4` with the project data directory under `.tools/mysql-data`, plus the local JDK 17, Maven 3.9.9 and Node toolchain. On another machine, follow the standard Quick Start setup and run the commands from your own terminal. The Java Extension Pack, Spring Boot Extension Pack and Vue (Official) are installed for editing, the Spring Boot Dashboard and F5 debugging. The workspace settings point the Java/Maven tooling at the local `.tools` JDK 17 and Maven so those tools use the same toolchain as the tasks.
+The VS Code tasks call `tools/run-demo.ps1`, `tools/stop-demo.ps1` and the `tools/build-*.ps1` scripts. They use the installed MySQL 8.4 LTS server at `C:\Program Files\MySQL\MySQL Server 8.4` with the project data directory under `.tools/mysql-data`, plus the local JDK 17, Maven 3.9.9 and Node toolchain. On another machine, follow the standard Quick Start setup and run the commands from your own terminal. The Java Extension Pack, Spring Boot Extension Pack and Vue (Official) are installed for editing, the Spring Boot Dashboard and F5 debugging. The workspace settings point the Java/Maven tooling at the local `.tools` JDK 17 and Maven so those tools use the same toolchain as the tasks. The Spring Boot Actuator endpoint `/actuator/health` is enabled for the dashboard, and `.vscode/launch.json` provides a **Run and Debug** configuration that uses the same backend working directory and default MySQL connection.
 
 ## MySQL Workbench
 
@@ -202,6 +202,15 @@ Term stage rules enforced by the backend:
 
 Tier-1 is also allowed while the term is `OPEN`, so a class representative can review before the administrator moves the term to `REVIEW_L1`. The `term_status_transition` table is the source of truth for manual status changes; `CALCULATED` can only be set by the results endpoint.
 
+## Mid-term change requests
+
+The instructor-supplied mid-term change document added two requirements for this topic:
+
+- **CR-6A — Category Point Cap:** category caps are configurable and enforced; **My Result** now shows both the raw sum and the capped score.
+- **CR-6B — Review Audit Trail:** the append-only review log shows both Class Representative and Advisor decisions, comments and timestamps to the student.
+
+The full requirement-to-evidence record is in [docs/change_requests.md](docs/change_requests.md). The database was already designed with `evaluation_category.max_score` and `application_review_log`, so no new migration was required.
+
 ## Key implementation details
 
 - **Uniform API envelope**: every controller returns `R<T>` with `code`, `msg`, `data`; successful calls use `code = 200`. Business errors use `BizException` and the matching HTTP status (`400`, `401`, `403`, `404`, `409`, `500`).
@@ -221,6 +230,7 @@ Tier-1 is also allowed while the term is `OPEN`, so a class representative can r
 - [Verification record](docs/verification.md)
 - [Project report (Word)](docs/Project_Report.docx) · [PDF](docs/Project_Report.pdf)
 - [Presentation slides (PowerPoint)](docs/Presentation.pptx) · [PDF](docs/Presentation.pdf)
+- [Mid-term change record (CR-6A / CR-6B)](docs/change_requests.md)
 - [AI usage log](AI_USAGE_LOG.md)
 - [Design diagrams](docs/diagrams/)
 - [UI screenshots](docs/screenshots/)
@@ -236,6 +246,7 @@ The project was verified with:
 - `tools/smoke_excel.mjs` + `tools/validate_excel.py` — mixed import returned 2 successes and 2 row errors; wrong header was rejected; 39 workbook checks passed, including numeric cells, merged titles, totals equal to the API ranking values and the deterministic tie-break.
 - `tools/smoke_crud.mjs` — 27 organization/rules CRUD, class-student lookup, account search and file-upload checks passed.
 - Headless Chrome UI smoke (`tools/ui_smoke.mjs`) — all nine pages loaded without uncaught exceptions or console errors.
+- Mid-term checks (`tools/verify_midterm.mjs`) — 10/10 CR-6A (raw vs capped) and CR-6B (two-tier audit trail) checks passed.
 
 The local verification environment used JDK 17.0.21, Maven 3.9.9, Node 24.21 and MySQL 8.4.9 LTS on port 3306. Earlier environment notes referred to a MariaDB compatibility run; the database is now running on real MySQL 8. See the verification note in `docs/verification.md`.
 

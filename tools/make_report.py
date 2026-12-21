@@ -339,14 +339,21 @@ def build():
         "earlier temporary MariaDB compatibility run; the schema and queries target the MySQL 8 family."
     )
 
+    doc.add_paragraph(
+        "After the initial delivery, the instructor's midterm change document added CR-6A and CR-6B for "
+        "this topic. Both were implemented and verified: the personal breakdown now shows both raw and "
+        "capped category values, and the student application detail shows the complete immutable two-tier "
+        "review timeline. The evidence is in section 4.6 and docs/change_requests.md."
+    )
+
     doc.add_heading("Repository and deliverables", level=2)
     doc.add_paragraph(
         "The repository root contains README.md, backend/, frontend/, sql/, docs/, tools/ and "
         "AI_USAGE_LOG.md. The SQL folder is the reproducible setup package: 01_schema.sql defines 14 core "
         "tables, 02_seed.sql inserts the demo data and accounts, and 03_migration_review_workflow.sql adds "
         "the term-status transition table and its seeded transitions. docs/Project_Report.docx is this "
-        "document, docs/Presentation.pptx contains the defense slides, and docs/screenshots, docs/samples "
-        "and docs/verification_logs preserve the evidence."
+        "document, docs/Presentation.pptx contains the defense slides, docs/change_requests.md records the "
+        "midterm changes, and docs/screenshots, docs/samples and docs/verification_logs preserve the evidence."
     )
 
     # ------------------------------------------------------------------
@@ -550,6 +557,12 @@ def build():
         ["Services", "Auth, Org, Term, Category, Rule, Application, Review, BaseScore, Deduction, Result, Export, Stats, Audit, DataScope, FileStorage", "Business rules and transactions; ReviewService owns the two-tier state machine"],
         ["Mappers", "MyBatis-Plus BaseMapper interfaces plus XML for scoped queries, upserts, window-function rank updates and report rows", "Custom SQL for joins and pagination where BaseMapper is not enough"],
     ], widths=[0.95, 3.2, 2.45], font_size=8.7)
+    doc.add_paragraph(
+        "The backend also includes Spring Boot Actuator, so GET /actuator/health reports status UP; the VS "
+        "Code Spring Boot tooling uses it, and .vscode/launch.json provides the backend Run and Debug "
+        "configuration."
+    )
+
     doc.add_heading("4.2  Work-package implementation", level=2)
     add_table(doc, ["Work package", "Backend", "Frontend", "Key evidence"], [
         ["WP1 two-tier review", "ReviewController / ReviewService; queue, stats, approve, reject, return, batch; version guard; review/audit logs", "ReviewQueue.vue: tier switch, filters, multi-select batch, decision dialog, attachment preview, tier-2 drawer with tier-1 outcome", "81-check suite: checks 1–41, 65–76"],
@@ -573,7 +586,7 @@ def build():
     add_image(doc, SHOTS / "06_advisor_review_queue.png", width=6.2, caption="Figure 8 — Advisor tier-2 queue. The tier-1 decision is visible, and the filter and action columns are aligned in one view.")
     add_image(doc, SHOTS / "07_advisor_review_drawer.png", width=6.0, caption="Figure 9 — Tier-2 detail drawer with the tier-1 decision, attachment area and review trail.")
     add_image(doc, SHOTS / "03_admin_ranking.png", width=5.7, caption="Figure 10 — Class ranking with stored values, export and calculation actions.")
-    add_image(doc, SHOTS / "08_student_result.png", width=5.7, caption="Figure 11 — Student result with the itemised category breakdown.")
+    add_image(doc, SHOTS / "08_student_result.png", width=5.7, caption="Figure 11 — Student result with raw and capped category values (CR-6A).")
     add_image(doc, SHOTS / "04_admin_base_scores.png", width=5.9, caption="Figure 12 — Base-score grid with per-row save, template download and Excel import.")
 
     doc.add_heading("4.4  Excel export and import", level=2)
@@ -607,6 +620,28 @@ def build():
     )
 
     # ------------------------------------------------------------------
+    doc.add_heading("4.6  Mid-term change requests (CR-6A and CR-6B)", level=2)
+    doc.add_paragraph(
+        "The instructor's midterm document lists six possible topics and two change requests for each. "
+        "This project is topic 6, Student Comprehensive Evaluation & Conduct Credit Management System. "
+        "CR-6A concerns a category point cap; CR-6B concerns a full review audit trail. Both underlying "
+        "structures (evaluation_category.max_score and application_review_log) were already in the initial "
+        "schema, so no new migration was required. The work completed for the midterm was the missing "
+        "student-facing display for CR-6A and a dedicated verification record for both changes."
+    )
+    add_table(doc, ["Change", "Requirement", "Implementation and evidence"], [
+        ["CR-6A", "Administrators can configure a maximum score cap per bonus category; scoring must enforce the cap and personal breakdowns must show raw and capped scores.",
+         "max_score is editable on Evaluation Categories. ResultService computes capped = min(raw, max_score) and contribution = capped × weight; CategoryBreakdownVO stores raw, cap, capped, weight and contribution. My Result now shows Base (raw), Approved bonus (raw), Deduction, Cap, Capped, Weight and Contribution. A binding test lowered Competition Awards from 30 to 5, reopened term 2 at REVIEW_L2 and recalculated: raw 10.00, cap 5.00, capped 5.00. The seed was restored afterward."],
+        ["CR-6B", "Record both Class Representative and Advisor review timestamps, decisions and comments as an immutable timeline visible to the student.",
+         "application_review_log is append-only; every decision writes tier, action, points_after, comment, reviewer and timestamp. Student Application Detail renders all rows oldest-first, including returned/resubmitted history. Seed application 1 shows tier 1 (Wang Yu) and tier 2 (Dr. Chen) with comments; student1 can read both."],
+    ], widths=[0.55, 2.0, 4.05], font_size=8.2)
+    doc.add_paragraph(
+        "The complete requirement-to-evidence record is in docs/change_requests.md. The dedicated check "
+        "suite tools/verify_midterm.mjs returned 10/10 checks; its log is "
+        "docs/verification_logs/midterm-change.log. The updated student result screenshot is Figure 11."
+    )
+
+    # ------------------------------------------------------------------
     doc.add_heading("5  Testing and Verification", level=1)
     doc.add_heading("5.1  Strategy and environment", level=2)
     doc.add_paragraph(
@@ -633,6 +668,7 @@ def build():
         ["Workbook validation", "python tools/validate_excel.py", "39/39 checks passed"],
         ["Organization/rules/upload", "node tools/smoke_crud.mjs", "27/27 checks passed"],
         ["UI smoke", "node tools/ui_smoke.mjs", "9 pages; no uncaught exceptions or console errors"],
+        ["Mid-term CR-6A/CR-6B", "node tools/verify_midterm.mjs", "10/10 checks passed"],
     ], widths=[1.7, 2.5, 2.4], font_size=8.7)
 
     doc.add_heading("5.3  Acceptance criteria mapping", level=2)
@@ -666,6 +702,8 @@ def build():
         ["TC-13", "Excel import", "import mixed valid/invalid rows; import wrong header", "row errors; whole-file header rejection", "as expected"],
         ["TC-14", "Published freeze", "submit, review and calculate on PUBLISHED term", "409 for all; audit entries", "as expected"],
         ["TC-15", "Reopen, batch and recalc", "admin reopens at REVIEW_L2; advisor batch-approves 5 and 9; calculate", "200; new points reflected in result", "as expected"],
+        ["TC-16", "CR-6A binding category cap", "admin lowers Competition Awards cap to 5; reopen term 2 and recalculate", "raw 10.00, cap 5.00, capped 5.00", "as expected; seed restored"],
+        ["TC-17", "CR-6B student review trail", "student1 reads application 1 and checks both review tiers", "tier 1 + tier 2 rows with reviewer, comment, timestamp", "two rows returned"],
     ], widths=[0.5, 1.45, 1.75, 1.55, 1.35], font_size=7.8)
 
     doc.add_heading("5.5  Limitations and environmental notes", level=2)
@@ -693,6 +731,7 @@ def build():
         ["WP5 dashboard", "Bar chart x-axis class names truncated", "Headless-Chrome screenshot review", "Widened labels; recaptured screenshots"],
         ["Seed", "Password hash was a placeholder", "First login attempt / seed review", "Generated a real BCrypt hash and regenerated the seed"],
         ["WP1 UI", "Review table overflowed and hid Status/Submitted", "Headless-Chrome screenshot review", "Combined class into Student, removed redundant column, reduced widths"],
+        ["Midterm CR-6A", "The breakdown JSON had capped values, but My Result only showed raw values and the cap, so the new requirement to show both was not visibly met", "Reviewed the midterm change document against the student UI", "Added Base (raw), Approved bonus (raw) and Capped columns plus the formula note; verified with a cap=5 recalculation"],
     ], widths=[0.9, 2.1, 1.6, 2.0], font_size=8.3)
     doc.add_paragraph(
         "The author remains responsible for every line and must be able to explain the code during the "
@@ -709,6 +748,7 @@ def build():
         ["Requirement analysis", "Use cases, functional requirements, review and term flows", "Section 2, state diagrams, acceptance matrix"],
         ["System design", "ER diagram, API specification, UI prototypes, personal development plan", "Section 3, docs/api.md, screenshots, this plan"],
         ["Implementation", "Auth and organization, applications, two-tier review, base/deduction, scoring/ranking, export, dashboard", "All backend services/controllers, Vue pages, ECharts dashboard"],
+        ["Mid-term change", "Review CR-6A and CR-6B; adjust the student page and tests", "Raw/capped breakdown columns; CR-6B trail verification; docs/change_requests.md; 10-check midterm suite"],
         ["Software testing", "Functional, permission and state-transition testing; edge cases", "81 API checks, 39 workbook checks, 27 CRUD/upload checks, UI smoke"],
         ["Defense preparation", "Report, slides, demo data and demo script", "Project_Report.docx, Presentation.pptx, demo accounts and sample exports"],
     ], widths=[1.25, 2.2, 3.15], font_size=8.5)
@@ -811,6 +851,9 @@ def build():
     doc.add_heading("Appendix C  Verification Artifacts and Evidence", level=1)
     add_bullets(doc, [
         "docs/verification.md — environment, commands, acceptance mapping and limitations.",
+        "docs/change_requests.md — CR-6A and CR-6B requirement-to-evidence record.",
+        "docs/verification_logs/midterm-change.log — 10/10 CR-6A/CR-6B checks.",
+        "docs/verification_logs/midterm-cap-binding.log — cap lowered to 5; raw 10.00, capped 5.00.",
         "docs/verification_logs/smoke-review.log — 81 API checks.",
         "docs/verification_logs/smoke-excel.log — mixed import and wrong-header rejection.",
         "docs/verification_logs/excel-validate.log — 39 workbook checks.",

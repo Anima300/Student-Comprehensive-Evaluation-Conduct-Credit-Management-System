@@ -1,0 +1,9 @@
+﻿CR-6A binding-cap verification (MySQL 8.4.9; seed term 2)
+Original cap: Competition Awards maxScore=30.00
+Admin update: code=200 msg=success
+Term 2 -> REVIEW_L1 (code=200)
+Term 2 -> REVIEW_L2 (code=200)
+Calculate (code=200, msg=success)
+Student2 breakdown: category=Competition Awards raw=10.00 cap=5.00 capped=5.00 contribution=5.00
+Invariant capped = min(raw, cap): True
+Database will be reset to the shipped seed after this test.

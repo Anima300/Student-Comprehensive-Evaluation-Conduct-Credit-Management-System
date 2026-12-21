@@ -526,9 +526,37 @@ notes(slide, "AI was a productivity tool, not a substitute for verification. The
              "403 role error. The full log is in AI_USAGE_LOG.md.")
 
 # ---------------------------------------------------------------------------
-# 14. Demo flow / questions
+# 14. Mid-term change requests
 # ---------------------------------------------------------------------------
-slide = content_slide("Live demo flow", "Accounts: admin / advisor1 / rep1 / student1  ·  password 123456", 14)
+slide = content_slide("Mid-term change requests: CR-6A and CR-6B", "Changes accepted after the mid-term review", 14)
+add_card(slide, 0.62, 1.48, 5.85, 3.65, "CR-6A · Category point cap", [
+    "Administrator edits max_score for each bonus category",
+    "capped = min(raw sum, max_score); contribution = capped × weight",
+    "My Result now shows Base (raw) and Capped as separate columns",
+    "Binding test: Competition Awards cap 5 → raw 10, capped 5",
+], accent=BLUE, fill=LIGHT_BLUE, title_size=17, body_size=12.5)
+add_card(slide, 6.72, 1.48, 5.95, 3.65, "CR-6B · Review audit trail", [
+    "application_review_log is append-only — one row per decision",
+    "Tier 1 and Tier 2: reviewer, action, points, comment, timestamp",
+    "Student Application Detail shows the full timeline",
+    "Seed app 1: Wang Yu (tier 1) → Dr. Chen (tier 2)",
+], accent=GREEN, fill=LIGHT_GREEN, title_size=17, body_size=12.5)
+add_shape(slide, MSO_SHAPE.ROUNDED_RECTANGLE, 0.62, 5.42, 12.05, 1.18, WHITE, LINE, radius=0.07)
+add_text(slide, "Verified", 0.85, 5.55, 1.7, 0.35, size=15, color=NAVY, bold=True)
+add_text(slide, "tools/verify_midterm.mjs → 10/10 checks   ·   cap-binding recalculation: raw 10.00, cap 5.00, capped 5.00   ·   main 81 API checks still pass",
+         0.85, 5.92, 11.4, 0.45, size=12, color=DARK)
+add_text(slide, "No schema migration was needed: max_score and application_review_log were already in the initial schema.",
+         0.85, 6.35, 11.4, 0.3, size=10.5, color=GREY)
+notes(slide, "The midterm change document added CR-6A and CR-6B. CR-6A was already enforced by the category "
+             "cap logic, but the capped value was not visible on My Result; it is now shown alongside the raw "
+             "sum. CR-6B was already an append-only review log; we verified that the student sees both the "
+             "class representative and advisor decisions with comments and timestamps.")
+
+
+# ---------------------------------------------------------------------------
+# 15. Demo flow / questions
+# ---------------------------------------------------------------------------
+slide = content_slide("Live demo flow", "Accounts: admin / advisor1 / rep1 / student1  ·  password 123456", 15)
 steps = [
     "student1: submit a bonus application with evidence while 2026-2027-1 is OPEN",
     "rep1: tier-1 queue (own class only) -> approve, reject or return with comment",

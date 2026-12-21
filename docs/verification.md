@@ -105,3 +105,12 @@ Result: all pages rendered; **no uncaught page exceptions and no console errors*
 ## 8. Environment note
 
 The final verification bench is real MySQL 8.4.9 LTS on port 3306. Oracle's MySQL 8.0.43 installer URL was no longer available from the Oracle CDN when this environment was set up (the download path returned HTTP 404), so the current MySQL 8 LTS release was installed. The SQL features used (InnoDB, foreign keys, `utf8mb4`, `DECIMAL`, `ON DUPLICATE KEY UPDATE`, `RANK() OVER (...)`, `INSERT IGNORE`) are supported by MySQL 8.0 and 8.4. A MySQL 8.0 compatibility run remains a reasonable final check for the exact course wording.
+
+## 9. Mid-term change verification (CR-6A / CR-6B)
+
+The instructor's midterm document for topic 6 added CR-6A (category point cap) and CR-6B (complete review audit trail). The full record is in `docs/change_requests.md`.
+
+- **CR-6A:** the stored breakdown exposes `raw`, `cap`, `capped` and `contribution`; the student page now shows both raw and capped values. A binding-cap test lowered the Competition Awards cap from 30 to 5, reopened the calculated term at `REVIEW_L2`, and recalculated; student 2 then showed raw 10.00, cap 5.00, capped 5.00. The seed was restored after the test.
+- **CR-6B:** application 1 returns two chronological review rows for student1: tier 1 APPROVE by Wang Yu and tier 2 APPROVE by Dr. Chen, each with a comment and timestamp. The append-only review-log design already provided this; it was verified rather than rewritten.
+
+`node tools/verify_midterm.mjs` — **10/10 checks passed** (`docs/verification_logs/midterm-change.log`). The binding-cap recalculation is recorded in `docs/verification_logs/midterm-cap-binding.log`; the database was reset to the seed after that test. The 81 API checks, 39 workbook checks, 27 CRUD/upload checks and nine UI pages were rerun after the change.

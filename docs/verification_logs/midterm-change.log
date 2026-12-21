@@ -1,0 +1,12 @@
+﻿PASS 01 categories are readable by admin
+PASS 02 three bonus categories have configurable numeric caps — Volunteer Service=20, Competition Awards=30, Student Leadership=10
+PASS 03 student can read the published-term result
+PASS 04 CR-6A: raw, cap and capped are stored and capped = min(raw, cap) — rows=6
+PASS 05 CR-6A: bonus row exposes raw and capped independently — raw=2, cap=20, capped=2
+PASS 06 student can read application 1 detail
+PASS 07 CR-6B: application 1 has a two-decision review history
+PASS 08 CR-6B: both class representative and advisor tiers are present
+PASS 09 CR-6B: every decision stores reviewer, action, comment and timestamp — T1 APPROVE by Wang Yu; T2 APPROVE by Dr. Chen
+PASS 10 CR-6B: review history is ordered oldest to newest
+
+ALL 10 MIDTERM CHECKS PASSED (CR-6A / CR-6B)

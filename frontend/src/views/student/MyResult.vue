@@ -66,30 +66,33 @@
 
         <div class="table-card">
           <el-table :data="result.breakdown" size="default" empty-text="No breakdown data">
-            <el-table-column label="Category" min-width="190">
+            <el-table-column label="Category" min-width="175">
               <template #default="{ row }">{{ row.categoryName }}</template>
             </el-table-column>
-            <el-table-column label="Type" width="100">
+            <el-table-column label="Type" width="110">
               <template #default="{ row }">
                 <el-tag :type="categoryTypeType(row.type)" effect="plain" size="small">{{ categoryTypeLabel(row.type) }}</el-tag>
               </template>
             </el-table-column>
-            <el-table-column label="Base" width="110" align="right">
+            <el-table-column label="Base (raw)" width="95" align="right">
               <template #default="{ row }">{{ formatScore(row.base) }}</template>
             </el-table-column>
-            <el-table-column label="Approved bonus" width="145" align="right">
+            <el-table-column label="Approved bonus (raw)" width="135" align="right">
               <template #default="{ row }">{{ row.type === 'BONUS' ? formatScore(row.bonus) : '—' }}</template>
             </el-table-column>
-            <el-table-column label="Deduction" width="115" align="right">
+            <el-table-column label="Deduction" width="100" align="right">
               <template #default="{ row }">{{ row.type === 'DEDUCTION' ? formatScore(row.deduction) : '—' }}</template>
             </el-table-column>
-            <el-table-column label="Cap" width="100" align="right">
+            <el-table-column label="Cap" width="80" align="right">
               <template #default="{ row }">{{ row.cap === null || row.cap === undefined ? '—' : formatScore(row.cap) }}</template>
             </el-table-column>
-            <el-table-column label="Weight" width="100" align="right">
+            <el-table-column label="Capped" width="95" align="right">
+              <template #default="{ row }">{{ row.capped === null || row.capped === undefined ? '—' : formatScore(row.capped) }}</template>
+            </el-table-column>
+            <el-table-column label="Weight" width="85" align="right">
               <template #default="{ row }">{{ row.weight === null || row.weight === undefined ? '—' : formatScore(row.weight) }}</template>
             </el-table-column>
-            <el-table-column label="Contribution" width="130" align="right">
+            <el-table-column label="Contribution" width="115" align="right">
               <template #default="{ row }">
                 <span :style="{ color: Number(row.contribution) < 0 ? '#d94848' : '#1f2a44', fontWeight: 600 }">
                   {{ formatScore(row.contribution) }}
@@ -99,6 +102,7 @@
           </el-table>
           <div class="formula-note">
             Final score = base total + bonus total − deduction total, never below 0.
+            Raw sums are shown in the Base / Approved bonus columns; Capped = min(raw sum, cap) for BASE and BONUS categories.
             Caps and weights come from the active category configuration. Ties are broken by base total, then student ID.
           </div>
         </div>

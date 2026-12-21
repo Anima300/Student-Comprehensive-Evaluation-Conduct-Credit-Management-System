@@ -29,12 +29,15 @@ All source files were drafted with AI assistance and then compiled, run and test
 | WP5 dashboard | Long class names were truncated on the bar-chart x-axis | Headless-Chrome screenshot review | Increased the label width and re-took the screenshots; the UI check reported no console errors |
 | All modules | Seed passwords were initially a placeholder instead of a real BCrypt hash | The first login attempt failed; the placeholder was obvious in `02_seed.sql` | Generated a BCrypt hash for `123456` with `BCryptPasswordEncoder` and replaced the placeholder in both the seed SQL and generator |
 | WP1 UI | The review table was wider than the content area, so Status/Submitted scrolled out of view | Headless-Chrome screenshot review | Combined class into the Student column, removed the redundant Submitted column and reduced widths; re-verified with a clean screenshot |
+| Midterm CR-6A | The breakdown API had `capped`, but `My Result` showed only the raw values and the cap; the midterm requirement to show both raw and capped was not visibly met | Reviewed the instructor's `Mid-Term Change.docx` against `MyResult.vue` after it was supplied | Added `Base (raw)`, `Approved bonus (raw)` and `Capped` columns plus the formula note; verified raw 10.00 → cap 5.00 → capped 5.00 by recalculation |
+| Midterm CR-6A UI | After adding the new columns, the `Deduction` type tag clipped in the narrower Type column | Headless-Chrome screenshot review | Widened the Type column and recaptured the student result screenshot |
 
 ## (d) Verification and ownership
 
 - `mvn -q -DskipTests compile` and `npm run build` both pass; the logs are in `docs/verification_logs/`.
 - The API suite passed 81 checks, the Excel checks passed 39 checks, the CRUD/upload suite passed 27 checks, and headless Chrome reported no uncaught page exceptions or console errors on the nine captured pages.
 - The final verification environment uses MySQL 8.4.9 LTS on port 3306; the earlier MariaDB 10.11.6 compatibility run was replaced. The 81 API checks, 39 Excel checks, 27 CRUD/upload checks and nine UI pages were rerun on MySQL 8.4.9.
+- The midterm change suite (`tools/verify_midterm.mjs`) passed 10/10 CR-6A/CR-6B checks. CR-6B was already supported by the append-only review log; it was verified rather than reimplemented.
 - I (the student) must be able to explain every line during the defense. The AI-generated code was reviewed, compiled, exercised and corrected using the failures listed above; the detailed evidence is in `docs/verification.md` and `docs/verification_logs/`.
 
 ## Work-package honesty lines
