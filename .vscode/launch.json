@@ -1,0 +1,15 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "Spring Boot: Student Evaluation",
+      "request": "launch",
+      "cwd": "${workspaceFolder}/backend",
+      "mainClass": "com.campus.evaluation.EvaluationApplication",
+      "projectName": "com.campus-student-evaluation",
+      "args": "",
+      "console": "integratedTerminal"
+    }
+  ]
+}

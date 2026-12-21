@@ -20,6 +20,54 @@
       "detail": "Starts the local MySQL 8.4 server, Spring Boot API and Vite UI, then opens the login page."
     },
     {
+      "label": "Frontend: Run Vue + Element Plus dev server",
+      "type": "shell",
+      "command": "powershell.exe",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}/tools/run-frontend.ps1"
+      ],
+      "options": { "cwd": "${workspaceFolder}" },
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true },
+      "problemMatcher": [],
+      "detail": "Runs Vite in the integrated terminal on http://127.0.0.1:5173. Stop the port-5173 process first if the project task is already running."
+    },
+    {
+      "label": "Backend: Run Spring Boot",
+      "type": "shell",
+      "command": "powershell.exe",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}/tools/run-backend.ps1"
+      ],
+      "options": { "cwd": "${workspaceFolder}" },
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true },
+      "problemMatcher": [],
+      "detail": "Runs the Spring Boot jar in the integrated terminal on http://127.0.0.1:8080 against MySQL on 3306."
+    },
+    {
+      "label": "Database: Open MySQL Workbench",
+      "type": "shell",
+      "command": "powershell.exe",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}/tools/open-mysql-workbench.ps1"
+      ],
+      "options": { "cwd": "${workspaceFolder}" },
+      "presentation": { "reveal": "always", "panel": "shared", "clear": true },
+      "problemMatcher": [],
+      "detail": "Opens MySQL Workbench 8.0 CE. Use host 127.0.0.1, port 3306, user root, password root, schema student_evaluation."
+    },
+    {
       "label": "Database: Open MySQL shell",
       "type": "shell",
       "command": "powershell.exe",

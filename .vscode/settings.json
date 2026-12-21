@@ -21,5 +21,6 @@
     "**/frontend/node_modules": true,
     "**/frontend/dist": true,
     "**/backend/target": true
-  }
+  },
+  "java.compile.nullAnalysis.mode": "automatic"
 }

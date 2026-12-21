@@ -19,6 +19,8 @@ All JSON endpoints return the uniform envelope below. Successful calls use HTTP 
 
 Authentication: send `Authorization: Bearer <token>` on every endpoint except `POST /api/auth/login` and `GET /uploads/**`. Roles are checked with `@RequireRole`; the role is always re-read from `sys_user` by `AuthInterceptor`.
 
+Spring Boot Actuator also exposes `GET /actuator/health`, which returns the standard `{"status":"UP"}` payload rather than the `R<T>` envelope. The VS Code Spring Boot tooling uses it.
+
 Pagination responses:
 
 ```json
