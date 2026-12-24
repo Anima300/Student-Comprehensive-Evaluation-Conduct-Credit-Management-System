@@ -114,3 +114,12 @@ The instructor's midterm document for topic 6 added CR-6A (category point cap) a
 - **CR-6B:** application 1 returns two chronological review rows for student1: tier 1 APPROVE by Wang Yu and tier 2 APPROVE by Dr. Chen, each with a comment and timestamp. The append-only review-log design already provided this; it was verified rather than rewritten.
 
 `node tools/verify_midterm.mjs` — **10/10 checks passed** (`docs/verification_logs/midterm-change.log`). The binding-cap recalculation is recorded in `docs/verification_logs/midterm-cap-binding.log`; the database was reset to the seed after that test. The 81 API checks, 39 workbook checks, 27 CRUD/upload checks and nine UI pages were rerun after the change.
+
+## 10. Pre-defense recheck (24 December 2026)
+
+- Re-ran the project build scripts: `tools/build-backend.ps1` (Maven compile) and `tools/build-frontend.ps1` (Vite production build) both exited 0.
+- Re-ran the read-only `tools/verify_midterm.mjs` check against the running API: **10/10** CR-6A/CR-6B checks passed.
+- Added and exercised `tools/reset-demo.ps1`: it ran `01_schema.sql`, `02_seed.sql` and `03_migration_review_workflow.sql` and verified the expected seed counts of 14 users, 12 applications, 8 result rows and 12 term transitions.
+- Confirmed the API login endpoint responds and `/actuator/health` returned `UP`; the reset task ends by invoking the same run-demo login check used by the normal start task.
+- No application-code changes were made after the full evidence above; the acceptance checks and mid-term records remain the authoritative functional verification.
+- Added the defense materials: `docs/Project_Overview.pdf` (six-page handout) and `docs/Defense_Guide.pdf` (private rehearsal guide), with editable DOCX sources in the same folder.

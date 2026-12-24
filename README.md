@@ -74,7 +74,9 @@ The repository contains the complete implementation of the five work packages in
 │   ├── screenshots/               UI captures from the running application
 │   ├── samples/                   example ranking, report and base-score template workbooks
 │   ├── Project_Report.docx        project documentation and report
-│   └── Presentation.pptx          final defense slides
+│   ├── Presentation.pptx          final defense slides
+│   ├── Project_Overview.pdf       six-page defense handout (source: .docx)
+│   └── Defense_Guide.pdf          private rehearsal guide and Q&A bank (source: .docx)
 ├── tools/                         seed generator, diagram generator, smoke-test scripts
 ├── AI_USAGE_LOG.md
 └── README.md
@@ -166,6 +168,8 @@ The folder includes `.vscode/tasks.json`. Open the folder in VS Code and press `
 
 Use **Project: Stop all services** to stop them. To run each layer in its own terminal/window, use **Frontend: Run Vue + Element Plus dev server**, **Backend: Run Spring Boot**, **Database: Open MySQL Workbench**, and **Database: Open MySQL shell**. The MySQL shell task lists the tables in `student_evaluation` and opens the MySQL 8.4 prompt in a VS Code terminal. **Backend: Compile**, **Backend: Package** and **Frontend: Build** are also available in the Run Task list.
 
+For the final defense, **Defense: Reset demo data and open app** runs `tools/reset-demo.ps1`. It executes `01_schema.sql`, `02_seed.sql` and `03_migration_review_workflow.sql`, checks the seed counts (14 users, 12 applications, 8 results, 12 transitions), then starts MySQL, the backend and the frontend and opens the login page. The reset is destructive to current demo data; use it before the defense, not in the middle of a run you want to keep.
+
 The VS Code tasks call `tools/run-demo.ps1`, `tools/stop-demo.ps1` and the `tools/build-*.ps1` scripts. They use the installed MySQL 8.4 LTS server at `C:\Program Files\MySQL\MySQL Server 8.4` with the project data directory under `.tools/mysql-data`, plus the local JDK 17, Maven 3.9.9 and Node toolchain. On another machine, follow the standard Quick Start setup and run the commands from your own terminal. The Java Extension Pack, Spring Boot Extension Pack and Vue (Official) are installed for editing, the Spring Boot Dashboard and F5 debugging. The workspace settings point the Java/Maven tooling at the local `.tools` JDK 17 and Maven so those tools use the same toolchain as the tasks. The Spring Boot Actuator endpoint `/actuator/health` is enabled for the dashboard, and `.vscode/launch.json` provides a **Run and Debug** configuration that uses the same backend working directory and default MySQL connection.
 
 ## MySQL Workbench
@@ -230,6 +234,8 @@ The full requirement-to-evidence record is in [docs/change_requests.md](docs/cha
 - [Verification record](docs/verification.md)
 - [Project report (Word)](docs/Project_Report.docx) · [PDF](docs/Project_Report.pdf)
 - [Presentation slides (PowerPoint)](docs/Presentation.pptx) · [PDF](docs/Presentation.pdf)
+- [Project overview handout (PDF)](docs/Project_Overview.pdf)
+- [Defense rehearsal guide and Q&A bank (PDF)](docs/Defense_Guide.pdf) — private preparation copy
 - [Mid-term change record (CR-6A / CR-6B)](docs/change_requests.md)
 - [AI usage log](AI_USAGE_LOG.md)
 - [Design diagrams](docs/diagrams/)
@@ -249,6 +255,8 @@ The project was verified with:
 - Mid-term checks (`tools/verify_midterm.mjs`) — 10/10 CR-6A (raw vs capped) and CR-6B (two-tier audit trail) checks passed.
 
 The local verification environment used JDK 17.0.21, Maven 3.9.9, Node 24.21 and MySQL 8.4.9 LTS on port 3306. Earlier environment notes referred to a MariaDB compatibility run; the database is now running on real MySQL 8. See the verification note in `docs/verification.md`.
+
+A pre-defense requirements recheck on 24 December 2026 re-ran the Maven compile and Vite production build (both pass), exercised the new reset script (14 users, 12 applications, 8 results, 12 transitions) and re-ran the read-only mid-term check (10/10 passed). The functional and mid-term evidence above remains the recorded test evidence in `docs/verification_logs/`.
 
 ## Notes and limitations
 
