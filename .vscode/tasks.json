@@ -84,6 +84,22 @@
       "detail": "Lists the tables in student_evaluation and opens the MySQL 8.4 prompt (type quit to leave)."
     },
     {
+      "label": "Defense: Reset demo data and open app",
+      "type": "shell",
+      "command": "powershell.exe",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}/tools/reset-demo.ps1"
+      ],
+      "options": { "cwd": "${workspaceFolder}" },
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true },
+      "problemMatcher": [],
+      "detail": "Destructive reset: runs 01_schema.sql, 02_seed.sql and 03_migration_review_workflow.sql, verifies 14 users / 12 applications / 8 results / 12 transitions, then starts MySQL, backend and frontend and opens the login page."
+    },
+    {
       "label": "Project: Stop all services",
       "type": "shell",
       "command": "powershell.exe",

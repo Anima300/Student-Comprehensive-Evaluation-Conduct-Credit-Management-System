@@ -19,6 +19,7 @@ uploads/
 .tools/
 .pnpm-store/
 tools/out/
+tools/__pycache__/
 .idea/
 *.iml
 .DS_Store
@@ -41,3 +42,9 @@ Course_Guidelines_and_Grading_Rubric.docx
 Project_Topic_Bank.docx
 PROMPT_FOR_HARNESS (1).md
 Mid-Term Change.docx
+Mid-Term Change(1).docx
+Mobile Development Final Assessment Instructions.docx
+Mobile Development Final Project Document Template.docx
+
+# Separate Mobile Development assignment work-in-progress, not part of this web submission
+android/
