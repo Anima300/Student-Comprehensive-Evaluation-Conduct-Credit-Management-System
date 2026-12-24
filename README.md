@@ -242,6 +242,8 @@ The full requirement-to-evidence record is in [docs/change_requests.md](docs/cha
 - [UI screenshots](docs/screenshots/)
 - [Example exported workbooks](docs/samples/)
 
+Convenience copies of the Defense Guide and Project Overview (PDF and editable Word) are also at the repository root; the versions under `docs/` remain the linked canonical copies.
+
 ## Verification
 
 The project was verified with:
