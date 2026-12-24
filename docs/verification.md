@@ -123,3 +123,4 @@ The instructor's midterm document for topic 6 added CR-6A (category point cap) a
 - Confirmed the API login endpoint responds and `/actuator/health` returned `UP`; the reset task ends by invoking the same run-demo login check used by the normal start task.
 - No application-code changes were made after the full evidence above; the acceptance checks and mid-term records remain the authoritative functional verification.
 - Added the defense materials: `docs/Project_Overview.pdf` (six-page handout) and `docs/Defense_Guide.pdf` (private rehearsal guide), with editable DOCX sources in the same folder.
+- Added `docs/AI_Chat_Screenshots.pdf`: two live captures of the DeepSeek Harness session, with session metadata, captions and a verification summary. The original 886×685 captures are under `docs/ai_chat_screenshots/`.

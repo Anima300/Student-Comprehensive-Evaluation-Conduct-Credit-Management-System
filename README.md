@@ -72,11 +72,13 @@ The repository contains the complete implementation of the five work packages in
 │   ├── verification.md            commands and results actually exercised
 │   ├── diagrams/                  architecture, ER, state machines, review sequence
 │   ├── screenshots/               UI captures from the running application
+│   ├── ai_chat_screenshots/       two live captures of the AI coding session
 │   ├── samples/                   example ranking, report and base-score template workbooks
 │   ├── Project_Report.docx        project documentation and report
 │   ├── Presentation.pptx          final defense slides
 │   ├── Project_Overview.pdf       six-page defense handout (source: .docx)
-│   └── Defense_Guide.pdf          private rehearsal guide and Q&A bank (source: .docx)
+│   ├── Defense_Guide.pdf          private rehearsal guide and Q&A bank (source: .docx)
+│   └── AI_Chat_Screenshots.pdf    live DeepSeek Harness chat captures (source: .docx)
 ├── tools/                         seed generator, diagram generator, smoke-test scripts
 ├── AI_USAGE_LOG.md
 └── README.md
@@ -236,13 +238,14 @@ The full requirement-to-evidence record is in [docs/change_requests.md](docs/cha
 - [Presentation slides (PowerPoint)](docs/Presentation.pptx) · [PDF](docs/Presentation.pdf)
 - [Project overview handout (PDF)](docs/Project_Overview.pdf)
 - [Defense rehearsal guide and Q&A bank (PDF)](docs/Defense_Guide.pdf) — private preparation copy
+- [AI chat screenshots and evidence (PDF)](docs/AI_Chat_Screenshots.pdf)
 - [Mid-term change record (CR-6A / CR-6B)](docs/change_requests.md)
 - [AI usage log](AI_USAGE_LOG.md)
 - [Design diagrams](docs/diagrams/)
 - [UI screenshots](docs/screenshots/)
 - [Example exported workbooks](docs/samples/)
 
-Convenience copies of the Defense Guide and Project Overview (PDF and editable Word) are also at the repository root; the versions under `docs/` remain the linked canonical copies.
+Convenience copies of the Defense Guide, Project Overview and AI Chat Screenshots (PDF and editable Word) are also at the repository root; the versions under `docs/` remain the linked canonical copies.
 
 ## Verification
 
