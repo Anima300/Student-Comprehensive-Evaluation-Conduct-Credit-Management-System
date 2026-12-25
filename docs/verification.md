@@ -112,8 +112,9 @@ The instructor's midterm document for topic 6 added CR-6A (category point cap) a
 
 - **CR-6A:** the stored breakdown exposes `raw`, `cap`, `capped` and `contribution`; the student page now shows both raw and capped values. A binding-cap test lowered the Competition Awards cap from 30 to 5, reopened the calculated term at `REVIEW_L2`, and recalculated; student 2 then showed raw 10.00, cap 5.00, capped 5.00. The seed was restored after the test.
 - **CR-6B:** application 1 returns two chronological review rows for student1: tier 1 APPROVE by Wang Yu and tier 2 APPROVE by Dr. Chen, each with a comment and timestamp. The append-only review-log design already provided this; it was verified rather than rewritten.
+- **Student-facing highlight:** My Result uses an amber CR-6A banner and pill, blue `Cap` values, amber `Capped` values and light-amber row shading when `raw > cap`. Application Detail uses a blue CR-6B banner, blue Tier-1 cards and green Tier-2 cards with matching tier tags. The computed colours were checked in the live page; see section 11.
 
-`node tools/verify_midterm.mjs` — **10/10 checks passed** (`docs/verification_logs/midterm-change.log`). The binding-cap recalculation is recorded in `docs/verification_logs/midterm-cap-binding.log`; the database was reset to the seed after that test. The 81 API checks, 39 workbook checks, 27 CRUD/upload checks and nine UI pages were rerun after the change.
+`node tools/verify_midterm.mjs` — **10/10 checks passed** (`docs/verification_logs/midterm-change.log`). The binding-cap recalculation is recorded in `docs/verification_logs/midterm-cap-binding.log`; the database was reset to the seed after that test. The 81 API checks, 39 workbook checks, 27 CRUD/upload checks and nine UI pages were rerun after the change. An additional capture in section 11 verifies the colour-highlighted review trail.
 
 ## 10. Pre-defense recheck (24 December 2026)
 
@@ -121,6 +122,18 @@ The instructor's midterm document for topic 6 added CR-6A (category point cap) a
 - Re-ran the read-only `tools/verify_midterm.mjs` check against the running API: **10/10** CR-6A/CR-6B checks passed.
 - Added and exercised `tools/reset-demo.ps1`: it ran `01_schema.sql`, `02_seed.sql` and `03_migration_review_workflow.sql` and verified the expected seed counts of 14 users, 12 applications, 8 result rows and 12 term transitions.
 - Confirmed the API login endpoint responds and `/actuator/health` returned `UP`; the reset task ends by invoking the same run-demo login check used by the normal start task.
-- No application-code changes were made after the full evidence above; the acceptance checks and mid-term records remain the authoritative functional verification.
+- No backend or functional application-code changes were made during that pre-defense recheck; the acceptance checks and mid-term records remained the functional verification. A later presentation-only colour-highlighting pass is recorded in section 11.
 - Added the defense materials: `docs/Project_Overview.pdf` (six-page handout) and `docs/Defense_Guide.pdf` (private rehearsal guide), with editable DOCX sources in the same folder.
 - Added `docs/AI_Chat_Screenshots.pdf`: two live captures of the DeepSeek Harness session, with session metadata, captions and a verification summary. The original 886×685 captures are under `docs/ai_chat_screenshots/`.
+
+## 11. Mid-term colour highlighting (25 December 2026)
+
+The student views were updated to make the CR-6A and CR-6B changes visually explicit without changing the scoring or review logic.
+
+- **CR-6A:** added an amber banner/pill labelled `CR-6A` above the breakdown. `Cap` values are blue, `Capped` values are amber, and a row is shaded light amber with a `cap` tag when `raw > cap`.
+- **CR-6B:** added a blue `CR-6B` banner above the review trail. Tier-1 decision cards are light blue with a blue left border; Tier-2 cards are light green with a green left border. Matching tags read `Tier 1 · Class Rep` and `Tier 2 · Advisor`.
+- The Vite production build passed (`tools/build-frontend.ps1`; exit 0). The nine-page headless UI smoke passed with no uncaught page exceptions or console errors (`docs/verification_logs/ui-smoke.log`).
+- Refreshed screenshot: `docs/screenshots/08_student_result.png`.
+- A separate live capture of Student Application Detail on 25 December 2026 returned two timeline entries, one `tier-one` card, one `tier-two` card and both tier tags; it is saved as `docs/screenshots/10_student_review_trail.png`.
+- The report's CR-6A/CR-6B rows are shaded amber/blue, the review trail is Figure 13, and slide 14 uses the matching amber CR-6A card.
+- The computed colour and DOM checks are recorded in `docs/verification_logs/midterm-highlight.log`. No backend change or database reset was required for this pass; the shipped seed remained in place.

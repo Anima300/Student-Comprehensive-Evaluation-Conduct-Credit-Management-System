@@ -23,6 +23,8 @@ GREY = RGBColor(0x6B, 0x77, 0x94)
 
 def shade(cell, fill):
     tc_pr = cell._tc.get_or_add_tcPr()
+    for old in tc_pr.findall(qn("w:shd")):
+        tc_pr.remove(old)
     shd = OxmlElement("w:shd")
     shd.set(qn("w:val"), "clear")
     shd.set(qn("w:color"), "auto")
@@ -629,17 +631,25 @@ def build():
         "schema, so no new migration was required. The work completed for the midterm was the missing "
         "student-facing display for CR-6A and a dedicated verification record for both changes."
     )
-    add_table(doc, ["Change", "Requirement", "Implementation and evidence"], [
+    midterm_table = add_table(doc, ["Change", "Requirement", "Implementation and evidence"], [
         ["CR-6A", "Administrators can configure a maximum score cap per bonus category; scoring must enforce the cap and personal breakdowns must show raw and capped scores.",
-         "max_score is editable on Evaluation Categories. ResultService computes capped = min(raw, max_score) and contribution = capped × weight; CategoryBreakdownVO stores raw, cap, capped, weight and contribution. My Result now shows Base (raw), Approved bonus (raw), Deduction, Cap, Capped, Weight and Contribution. A binding test lowered Competition Awards from 30 to 5, reopened term 2 at REVIEW_L2 and recalculated: raw 10.00, cap 5.00, capped 5.00. The seed was restored afterward."],
+         "max_score is editable on Evaluation Categories. ResultService computes capped = min(raw, max_score) and contribution = capped × weight; CategoryBreakdownVO stores raw, cap, capped, weight and contribution. My Result now shows Base (raw), Approved bonus (raw), Deduction, Cap, Capped, Weight and Contribution. The cap and capped columns are amber-highlighted; rows are shaded when raw exceeds the cap. A binding test lowered Competition Awards from 30 to 5, reopened term 2 at REVIEW_L2 and recalculated: raw 10.00, cap 5.00, capped 5.00. The seed was restored afterward."],
         ["CR-6B", "Record both Class Representative and Advisor review timestamps, decisions and comments as an immutable timeline visible to the student.",
-         "application_review_log is append-only; every decision writes tier, action, points_after, comment, reviewer and timestamp. Student Application Detail renders all rows oldest-first, including returned/resubmitted history. Seed application 1 shows tier 1 (Wang Yu) and tier 2 (Dr. Chen) with comments; student1 can read both."],
+         "application_review_log is append-only; every decision writes tier, action, points_after, comment, reviewer and timestamp. Student Application Detail renders all rows oldest-first, including returned/resubmitted history. The student view uses a blue tier-1 card and a green tier-2 card with matching tier tags. Seed application 1 shows tier 1 (Wang Yu) and tier 2 (Dr. Chen) with comments; student1 can read both."],
     ], widths=[0.55, 2.0, 4.05], font_size=8.2)
+    for cell in midterm_table.rows[1].cells:
+        shade(cell, "FFF0C9")
+    for cell in midterm_table.rows[2].cells:
+        shade(cell, "E4EFFF")
     doc.add_paragraph(
         "The complete requirement-to-evidence record is in docs/change_requests.md. The dedicated check "
         "suite tools/verify_midterm.mjs returned 10/10 checks; its log is "
-        "docs/verification_logs/midterm-change.log. The updated student result screenshot is Figure 11."
+        "docs/verification_logs/midterm-change.log. The updated student result screenshot is Figure 11, "
+        "and the colour-coded CR-6B student timeline is Figure 13. Amber identifies the CR-6A cap fields; "
+        "blue and green identify the two review tiers."
     )
+    add_image(doc, SHOTS / "10_student_review_trail.png", width=5.8,
+              caption="Figure 13 — Student application detail: colour-coded, immutable two-tier review trail (CR-6B).")
 
     # ------------------------------------------------------------------
     doc.add_heading("5  Testing and Verification", level=1)
@@ -859,9 +869,10 @@ def build():
         "docs/verification_logs/excel-validate.log — 39 workbook checks.",
         "docs/verification_logs/smoke-crud.log — 27 CRUD/upload checks.",
         "docs/verification_logs/ui-smoke.log — headless-Chrome page run with no console errors.",
+        "docs/verification_logs/midterm-highlight.log — frontend build, colour/DOM checks and midterm checks for the highlight pass.",
         "docs/verification_logs/backend-compile-final.log — Maven compile exit 0.",
         "docs/verification_logs/frontend-npm-build.log — npm run build output.",
-        "docs/screenshots/ — nine UI captures.",
+        "docs/screenshots/ — ten UI captures (the nine-page smoke run plus the CR-6B review-trail capture).",
         "docs/samples/ — sample ranking workbook, student report and base-score template.",
         "docs/diagrams/ — architecture, ER, application and term state, review sequence.",
     ])

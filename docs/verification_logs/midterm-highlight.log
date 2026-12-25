@@ -1,0 +1,67 @@
+Mid-term colour highlighting check - 25 December 2026
+
+Frontend build: tools/build-frontend.ps1
+Result: exit code 0; Vite production build completed.
+dist/assets/ReviewQueue-DOfnbNcz.js            18.12 kB │ gzip:   5.69 kB
+dist/assets/Dashboard-ClqL3NS3.js           1,045.09 kB │ gzip: 347.20 kB
+dist/assets/index-CjETiyBa.js               1,294.82 kB │ gzip: 418.76 kB
+✓ built in 23.21s
+
+Headless UI smoke: tools/ui_smoke.mjs
+screenshot 01_login.png
+login page title: Sign in · Comprehensive Evaluation
+screenshot 02_admin_dashboard.png
+screenshot 03_admin_ranking.png
+screenshot 04_admin_base_scores.png
+screenshot 05_admin_terms.png
+screenshot 06_advisor_review_queue.png
+screenshot 07_advisor_review_drawer.png
+screenshot 08_student_result.png
+screenshot 09_student_applications.png
+No uncaught page exceptions captured
+No console errors captured
+UI SMOKE COMPLETE
+
+Student Application Detail and My Result DOM/colour check
+{
+  "checkedAt": "2026-12-25T02:18:04.119Z",
+  "result": {
+    "bannerText": "CR-6A\nCategory point cap — raw totals, the configured cap and the effective capped value are shown together. The capped columns are amber; rows are shaded when the cap limits the raw total.",
+    "pill": "CR-6A",
+    "pillColor": "rgb(217, 138, 0)",
+    "cappedCount": 6,
+    "capCount": 6,
+    "cappedColor": "rgb(180, 83, 9)",
+    "capColor": "rgb(36, 87, 189)",
+    "bindingRows": 0
+  },
+  "trail": {
+    "bannerText": "CR-6B\nComplete two-tier audit trail — every Class Representative and Advisor decision keeps its reviewer, action, points, comment and timestamp. Earlier decisions are never overwritten.",
+    "pill": "CR-6B",
+    "tierOneCard": true,
+    "tierTwoCard": true,
+    "tierOneBackground": "rgb(245, 248, 255)",
+    "tierOneBorder": "rgb(47, 111, 237)",
+    "tierTwoBackground": "rgb(243, 251, 246)",
+    "tierTwoBorder": "rgb(22, 163, 74)",
+    "timelineItems": 2,
+    "tags": [
+      "Tier 1 · Class Rep",
+      "Tier 2 · Advisor"
+    ]
+  }
+}
+
+Read-only midterm functional suite: tools/verify_midterm.mjs
+PASS 01 categories are readable by admin
+PASS 02 three bonus categories have configurable numeric caps — Volunteer Service=20, Competition Awards=30, Student Leadership=10
+PASS 03 student can read the published-term result
+PASS 04 CR-6A: raw, cap and capped are stored and capped = min(raw, cap) — rows=6
+PASS 05 CR-6A: bonus row exposes raw and capped independently — raw=2, cap=20, capped=2
+PASS 06 student can read application 1 detail
+PASS 07 CR-6B: application 1 has a two-decision review history
+PASS 08 CR-6B: both class representative and advisor tiers are present
+PASS 09 CR-6B: every decision stores reviewer, action, comment and timestamp — T1 APPROVE by Wang Yu; T2 APPROVE by Dr. Chen
+PASS 10 CR-6B: review history is ordered oldest to newest
+
+ALL 10 MIDTERM CHECKS PASSED (CR-6A / CR-6B)

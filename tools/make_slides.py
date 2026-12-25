@@ -528,17 +528,17 @@ notes(slide, "AI was a productivity tool, not a substitute for verification. The
 # ---------------------------------------------------------------------------
 # 14. Mid-term change requests
 # ---------------------------------------------------------------------------
-slide = content_slide("Mid-term change requests: CR-6A and CR-6B", "Changes accepted after the mid-term review", 14)
+slide = content_slide("Mid-term change requests: CR-6A and CR-6B", "Changes accepted after the mid-term review · colour-highlighted in the student views", 14)
 add_card(slide, 0.62, 1.48, 5.85, 3.65, "CR-6A · Category point cap", [
     "Administrator edits max_score for each bonus category",
     "capped = min(raw sum, max_score); contribution = capped × weight",
-    "My Result now shows Base (raw) and Capped as separate columns",
+    "My Result separates raw and capped values; amber highlights the cap columns",
     "Binding test: Competition Awards cap 5 → raw 10, capped 5",
-], accent=BLUE, fill=LIGHT_BLUE, title_size=17, body_size=12.5)
+], accent=AMBER, fill=LIGHT_AMBER, title_size=17, body_size=12.5)
 add_card(slide, 6.72, 1.48, 5.95, 3.65, "CR-6B · Review audit trail", [
     "application_review_log is append-only — one row per decision",
     "Tier 1 and Tier 2: reviewer, action, points, comment, timestamp",
-    "Student Application Detail shows the full timeline",
+    "Student Application Detail shows the full colour-coded timeline",
     "Seed app 1: Wang Yu (tier 1) → Dr. Chen (tier 2)",
 ], accent=GREEN, fill=LIGHT_GREEN, title_size=17, body_size=12.5)
 add_shape(slide, MSO_SHAPE.ROUNDED_RECTANGLE, 0.62, 5.42, 12.05, 1.18, WHITE, LINE, radius=0.07)
@@ -549,8 +549,9 @@ add_text(slide, "No schema migration was needed: max_score and application_revie
          0.85, 6.35, 11.4, 0.3, size=10.5, color=GREY)
 notes(slide, "The midterm change document added CR-6A and CR-6B. CR-6A was already enforced by the category "
              "cap logic, but the capped value was not visible on My Result; it is now shown alongside the raw "
-             "sum. CR-6B was already an append-only review log; we verified that the student sees both the "
-             "class representative and advisor decisions with comments and timestamps.")
+             "sum, with amber highlighting on the cap fields. CR-6B was already an append-only review log; we "
+             "verified that the student sees both the class representative and advisor decisions with comments "
+             "and timestamps, with blue and green tier cards so the two levels are distinct.")
 
 
 # ---------------------------------------------------------------------------

@@ -212,10 +212,10 @@ Tier-1 is also allowed while the term is `OPEN`, so a class representative can r
 
 The instructor-supplied mid-term change document added two requirements for this topic:
 
-- **CR-6A — Category Point Cap:** category caps are configurable and enforced; **My Result** now shows both the raw sum and the capped score.
-- **CR-6B — Review Audit Trail:** the append-only review log shows both Class Representative and Advisor decisions, comments and timestamps to the student.
+- **CR-6A — Category Point Cap:** category caps are configurable and enforced; **My Result** now shows both the raw sum and the capped score. The cap fields use an amber **CR-6A** banner and amber values, and rows are shaded when the cap binds.
+- **CR-6B — Review Audit Trail:** the append-only review log shows both Class Representative and Advisor decisions, comments and timestamps to the student. Tier 1 and Tier 2 are colour-coded blue and green in the student timeline.
 
-The full requirement-to-evidence record is in [docs/change_requests.md](docs/change_requests.md). The database was already designed with `evaluation_category.max_score` and `application_review_log`, so no new migration was required.
+The colour-highlighted screens are in [08_student_result.png](docs/screenshots/08_student_result.png) and [10_student_review_trail.png](docs/screenshots/10_student_review_trail.png). The full requirement-to-evidence record is in [docs/change_requests.md](docs/change_requests.md). The database was already designed with `evaluation_category.max_score` and `application_review_log`, so no new migration was required.
 
 ## Key implementation details
 
@@ -256,7 +256,7 @@ The project was verified with:
 - `tools/smoke_review.mjs` — 81 API checks passed, including isolation, comment validation, duplicate/resubmit, batch rollback, concurrent approvals (200 + 409), term-stage gating, calculation, ranking, export and published-term blocking/auditing.
 - `tools/smoke_excel.mjs` + `tools/validate_excel.py` — mixed import returned 2 successes and 2 row errors; wrong header was rejected; 39 workbook checks passed, including numeric cells, merged titles, totals equal to the API ranking values and the deterministic tie-break.
 - `tools/smoke_crud.mjs` — 27 organization/rules CRUD, class-student lookup, account search and file-upload checks passed.
-- Headless Chrome UI smoke (`tools/ui_smoke.mjs`) — all nine pages loaded without uncaught exceptions or console errors.
+- Headless Chrome UI smoke (`tools/ui_smoke.mjs`) — all nine pages loaded without uncaught exceptions or console errors. The CR-6A/CR-6B colour highlights were verified in the same run and in a separate student review-trail capture.
 - Mid-term checks (`tools/verify_midterm.mjs`) — 10/10 CR-6A (raw vs capped) and CR-6B (two-tier audit trail) checks passed.
 
 The local verification environment used JDK 17.0.21, Maven 3.9.9, Node 24.21 and MySQL 8.4.9 LTS on port 3306. Earlier environment notes referred to a MariaDB compatibility run; the database is now running on real MySQL 8. See the verification note in `docs/verification.md`.
