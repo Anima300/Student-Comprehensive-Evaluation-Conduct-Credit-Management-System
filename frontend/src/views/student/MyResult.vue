@@ -3,7 +3,7 @@
     <div class="page-header">
       <div>
         <h1 class="page-title">My Result</h1>
-        <p class="page-subtitle">Your final score, class and major rank, and the full itemised breakdown.</p>
+        <p class="page-subtitle">Your final score, class and major rank, and the full itemised breakdown with raw and capped category values.</p>
       </div>
       <div class="toolbar" style="margin-bottom: 0">
         <el-select v-model="termId" placeholder="Term" style="width: 230px" @change="loadResult">
@@ -64,8 +64,16 @@
           </div>
         </div>
 
+        <div class="midterm-highlight">
+          <span class="midterm-pill">CR-6A</span>
+          <span>
+            <strong>Category point cap</strong> — raw totals, the configured cap and the effective capped value are shown
+            together. The capped columns are amber; rows are shaded when the cap limits the raw total.
+          </span>
+        </div>
+
         <div class="table-card">
-          <el-table :data="result.breakdown" size="default" empty-text="No breakdown data">
+          <el-table :data="result.breakdown" size="default" empty-text="No breakdown data" :row-class-name="breakdownRowClass">
             <el-table-column label="Category" min-width="175">
               <template #default="{ row }">{{ row.categoryName }}</template>
             </el-table-column>
@@ -84,10 +92,19 @@
               <template #default="{ row }">{{ row.type === 'DEDUCTION' ? formatScore(row.deduction) : '—' }}</template>
             </el-table-column>
             <el-table-column label="Cap" width="80" align="right">
-              <template #default="{ row }">{{ row.cap === null || row.cap === undefined ? '—' : formatScore(row.cap) }}</template>
+              <template #default="{ row }">
+                <span v-if="row.cap !== null && row.cap !== undefined" class="cap-value">{{ formatScore(row.cap) }}</span>
+                <span v-else>—</span>
+              </template>
             </el-table-column>
-            <el-table-column label="Capped" width="95" align="right">
-              <template #default="{ row }">{{ row.capped === null || row.capped === undefined ? '—' : formatScore(row.capped) }}</template>
+            <el-table-column label="Capped" width="130" align="right">
+              <template #default="{ row }">
+                <template v-if="row.capped !== null && row.capped !== undefined">
+                  <span class="capped-value" :class="{ 'is-binding': isCapBinding(row) }">{{ formatScore(row.capped) }}</span>
+                  <el-tag v-if="isCapBinding(row)" type="warning" size="small" effect="plain" round class="cap-tag">cap</el-tag>
+                </template>
+                <span v-else>—</span>
+              </template>
             </el-table-column>
             <el-table-column label="Weight" width="85" align="right">
               <template #default="{ row }">{{ row.weight === null || row.weight === undefined ? '—' : formatScore(row.weight) }}</template>
@@ -157,6 +174,18 @@ async function loadResult() {
   } finally {
     loading.value = false
   }
+}
+
+function isCapBinding(row) {
+  return row &&
+    row.type !== 'DEDUCTION' &&
+    row.cap !== null && row.cap !== undefined &&
+    row.raw !== null && row.raw !== undefined &&
+    Number(row.raw) > Number(row.cap)
+}
+
+function breakdownRowClass({ row }) {
+  return isCapBinding(row) ? 'cap-binding-row' : ''
 }
 
 async function exportReport() {
@@ -233,5 +262,23 @@ onMounted(async () => {
   color: var(--app-muted);
   font-size: 12px;
   line-height: 1.6;
+}
+.cap-value {
+  color: #2457bd;
+  font-weight: 650;
+}
+.capped-value {
+  color: #b45309;
+  font-weight: 700;
+}
+.capped-value.is-binding {
+  color: #b42318;
+}
+.cap-tag {
+  margin-left: 5px;
+  vertical-align: 1px;
+}
+:deep(.el-table__row.cap-binding-row > td.el-table__cell) {
+  background-color: #fff3d6 !important;
 }
 </style>

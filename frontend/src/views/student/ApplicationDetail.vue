@@ -7,7 +7,7 @@
           Back
         </el-button>
         <h1 class="page-title" style="margin-top: 8px">Application #{{ route.params.id }}</h1>
-        <p class="page-subtitle">Application details, evidence and the complete review trail.</p>
+        <p class="page-subtitle">Application details, evidence and the immutable two-tier review trail.</p>
       </div>
       <el-button v-if="application && application.status.startsWith('RETURNED')" type="warning" @click="router.push('/student/applications')">
         Edit and resubmit
@@ -56,7 +56,14 @@
         </div>
 
         <div class="panel">
-          <h2 class="panel-title">Review trail</h2>
+          <h2 class="panel-title">Immutable review trail</h2>
+          <div class="midterm-highlight midterm-highlight--history">
+            <span class="midterm-pill midterm-pill--history">CR-6B</span>
+            <span>
+              <strong>Complete two-tier audit trail</strong> — every Class Representative and Advisor decision keeps its
+              reviewer, action, points, comment and timestamp. Earlier decisions are never overwritten.
+            </span>
+          </div>
           <el-empty v-if="!application.reviewLogs?.length" description="No review decisions yet" :image-size="70" />
           <el-timeline v-else class="timeline-panel">
             <el-timeline-item
@@ -66,10 +73,18 @@
               placement="top"
               :type="log.action === 'APPROVE' ? 'success' : log.action === 'REJECT' ? 'danger' : 'warning'"
             >
-              <div class="log-card">
+              <div class="log-card" :class="log.tier === 1 ? 'tier-one' : 'tier-two'">
                 <div class="log-head">
-                  <span>
-                    <b>Tier {{ log.tier }}</b> · {{ actionLabel(log.action) }}
+                  <span class="log-title">
+                    <el-tag
+                      :type="log.tier === 1 ? 'primary' : 'success'"
+                      effect="plain"
+                      size="small"
+                      round
+                    >
+                      Tier {{ log.tier }} · {{ log.tier === 1 ? 'Class Rep' : 'Advisor' }}
+                    </el-tag>
+                    <span class="log-action">· {{ actionLabel(log.action) }}</span>
                     <template v-if="log.pointsAfter !== null && log.pointsAfter !== undefined">
                       · {{ formatPoints(log.pointsAfter) }} pts
                     </template>
@@ -147,11 +162,28 @@ onMounted(load)
   padding: 10px 12px;
   background: #fff;
 }
+.log-card.tier-one {
+  border-left: 4px solid #2f6fed;
+  background: #f5f8ff;
+}
+.log-card.tier-two {
+  border-left: 4px solid #16a34a;
+  background: #f3fbf6;
+}
 .log-head {
   display: flex;
   justify-content: space-between;
   gap: 12px;
   font-size: 13px;
+}
+.log-title {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.log-action {
+  font-weight: 650;
 }
 .log-comment {
   margin-top: 6px;

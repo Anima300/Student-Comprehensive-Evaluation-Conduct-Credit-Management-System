@@ -279,6 +279,51 @@ a {
   border: 1px solid #dbe7ff;
 }
 
+.midterm-highlight {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 10px 0 12px;
+  padding: 10px 13px;
+  border: 1px solid #f2cf8b;
+  border-left: 4px solid #d98a00;
+  border-radius: 10px;
+  background: #fff8e8;
+  color: #6f4700;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.midterm-highlight strong {
+  font-weight: 700;
+}
+
+.midterm-highlight--history {
+  border-color: #bfd3ff;
+  border-left-color: #2f6fed;
+  background: #f3f7ff;
+  color: #24498e;
+}
+
+.midterm-pill {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  margin-top: 1px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #d98a00;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.midterm-pill--history {
+  background: #2f6fed;
+}
+
 @media (max-width: 980px) {
   .login-card {
     grid-template-columns: 1fr;
